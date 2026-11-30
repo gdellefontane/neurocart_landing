@@ -85,6 +85,7 @@
   .mark { display: inline-block; width: 1.75rem; height: 1.3rem; background: currentColor; mask: url(/logo.svg) center / contain no-repeat; }
 
   .net { position: absolute; z-index: -1; width: min(44rem, 95vw); opacity: 0.3; pointer-events: none; mask-image: radial-gradient(closest-side, #000 55%, transparent); animation: breathe 9s ease-in-out infinite alternate; }
+  section:has(> .net) { position: relative; isolation: isolate; overflow: clip; }
   .net line { stroke-dasharray: 1; stroke-dashoffset: 1; }
   .net circle { opacity: 0; }
   @keyframes breathe { to { transform: scale(1.04); opacity: 0.35; } }
