@@ -1,22 +1,22 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" fill="none" stroke-width="1">
-<line vector-effect="non-scaling-stroke" x1="120" y1="140" x2="260" y2="90" stroke="#B9A4E6" stroke-opacity=".35"/>
-<line vector-effect="non-scaling-stroke" x1="260" y1="90" x2="400" y2="170" stroke="#B9A4E6" stroke-opacity=".35"/>
-<line vector-effect="non-scaling-stroke" x1="400" y1="170" x2="540" y2="100" stroke="#B9A4E6" stroke-opacity=".35"/>
-<line vector-effect="non-scaling-stroke" x1="540" y1="100" x2="680" y2="160" stroke="#B9A4E6" stroke-opacity=".35"/>
-<line vector-effect="non-scaling-stroke" x1="180" y1="320" x2="330" y2="300" stroke="#B9A4E6" stroke-opacity=".35"/>
-<line vector-effect="non-scaling-stroke" x1="330" y1="300" x2="480" y2="330" stroke="#B9A4E6" stroke-opacity=".35"/>
-<line vector-effect="non-scaling-stroke" x1="90" y1="440" x2="180" y2="320" stroke="#B9A4E6" stroke-opacity=".5"/>
-<line vector-effect="non-scaling-stroke" x1="250" y1="470" x2="330" y2="300" stroke="#B9A4E6" stroke-opacity=".5"/>
-<line vector-effect="non-scaling-stroke" x1="250" y1="470" x2="400" y2="480" stroke="#B9A4E6" stroke-opacity=".5"/>
-<line vector-effect="non-scaling-stroke" x1="560" y1="480" x2="480" y2="330" stroke="#B9A4E6" stroke-opacity=".5"/>
-<line vector-effect="non-scaling-stroke" x1="560" y1="480" x2="400" y2="480" stroke="#B9A4E6" stroke-opacity=".5"/>
-<line vector-effect="non-scaling-stroke" x1="720" y1="440" x2="640" y2="310" stroke="#B9A4E6" stroke-opacity=".5"/>
-<line vector-effect="non-scaling-stroke" x1="720" y1="440" x2="480" y2="330" stroke="#B9A4E6" stroke-opacity=".5"/>
-<line vector-effect="non-scaling-stroke" x1="90" y1="440" x2="330" y2="300" stroke="#B9A4E6" stroke-opacity=".5"/>
-<line vector-effect="non-scaling-stroke" x1="400" y1="170" x2="330" y2="300" stroke="#B9A4E6"/>
-<line vector-effect="non-scaling-stroke" x1="400" y1="170" x2="480" y2="330" stroke="#B9A4E6"/>
-<line vector-effect="non-scaling-stroke" x1="540" y1="100" x2="480" y2="330" stroke="#B9A4E6"/>
-<line vector-effect="non-scaling-stroke" x1="260" y1="90" x2="180" y2="320" stroke="#B9A4E6"/>
+<line pathLength="1" x1="120" y1="140" x2="260" y2="90" stroke="#B9A4E6" stroke-opacity=".35"/>
+<line pathLength="1" x1="260" y1="90" x2="400" y2="170" stroke="#B9A4E6" stroke-opacity=".35"/>
+<line pathLength="1" x1="400" y1="170" x2="540" y2="100" stroke="#B9A4E6" stroke-opacity=".35"/>
+<line pathLength="1" x1="540" y1="100" x2="680" y2="160" stroke="#B9A4E6" stroke-opacity=".35"/>
+<line pathLength="1" x1="180" y1="320" x2="330" y2="300" stroke="#B9A4E6" stroke-opacity=".35"/>
+<line pathLength="1" x1="330" y1="300" x2="480" y2="330" stroke="#B9A4E6" stroke-opacity=".35"/>
+<line pathLength="1" x1="90" y1="440" x2="180" y2="320" stroke="#B9A4E6" stroke-opacity=".5"/>
+<line pathLength="1" x1="250" y1="470" x2="330" y2="300" stroke="#B9A4E6" stroke-opacity=".5"/>
+<line pathLength="1" x1="250" y1="470" x2="400" y2="480" stroke="#B9A4E6" stroke-opacity=".5"/>
+<line pathLength="1" x1="560" y1="480" x2="480" y2="330" stroke="#B9A4E6" stroke-opacity=".5"/>
+<line pathLength="1" x1="560" y1="480" x2="400" y2="480" stroke="#B9A4E6" stroke-opacity=".5"/>
+<line pathLength="1" x1="720" y1="440" x2="640" y2="310" stroke="#B9A4E6" stroke-opacity=".5"/>
+<line pathLength="1" x1="720" y1="440" x2="480" y2="330" stroke="#B9A4E6" stroke-opacity=".5"/>
+<line pathLength="1" x1="90" y1="440" x2="330" y2="300" stroke="#B9A4E6" stroke-opacity=".5"/>
+<line pathLength="1" x1="400" y1="170" x2="330" y2="300" stroke="#B9A4E6"/>
+<line pathLength="1" x1="400" y1="170" x2="480" y2="330" stroke="#B9A4E6"/>
+<line pathLength="1" x1="540" y1="100" x2="480" y2="330" stroke="#B9A4E6"/>
+<line pathLength="1" x1="260" y1="90" x2="180" y2="320" stroke="#B9A4E6"/>
 <circle cx="120" cy="140" r="3" fill="#B9A4E6"/>
 <circle cx="260" cy="90" r="3" fill="#B9A4E6"/>
 <circle cx="400" cy="170" r="3" fill="#B9A4E6"/>
