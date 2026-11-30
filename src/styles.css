@@ -557,3 +557,7 @@ svg.sp { flex: 1; min-height: 0; width: 100%; }
   html.js svg.sp path { stroke-dashoffset: 0; }
   html.js .scene { filter: none; transform: none; }
 }
+.form.two { grid-template-columns: 1fr 1fr; }
+.form.two > .wide { grid-column: 1 / -1; }
+@media (max-width: 900px) { #partner .lead, #partner .how span { display: none; } }
+@media (max-width: 900px) and (max-height: 780px) { #partner .how, #partner .lbl { display: none; } }

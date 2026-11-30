@@ -127,15 +127,32 @@
       <div><details name="faq"><summary>{{faq.02}}</summary><p>{{faq.03}}</p></details><details name="faq"><summary>{{faq.04}}</summary><p>{{faq.05}}</p></details><details name="faq"><summary>{{faq.06}}</summary><p>{{faq.07}} <a href="%VITE_APP_URL%/privacy">{{faq.08}}</a></p></details><details name="faq"><summary>{{faq.09}}</summary><p>{{faq.10}}</p></details><details name="faq"><summary>{{faq.11}}</summary><p>{{faq.12}}</p></details><details name="faq"><summary>{{faq.13}}</summary><p>{{faq.14}} <a href="{{u.pricing}}">{{h.11l}}</a></p></details></div>
     </section>
 
-    <section id="partner" class="scene svc" style="--c:#FFA35C">
+    <section id="partner" class="scene duo" style="--c:#FFA35C">
       <div>
         <p class="lbl">{{h.13e}}</p>
         <h2>{{h.13a}} <em>{{h.13b}}</em></h2>
         <p class="lead">{{h.13l}}</p>
         <ol class="how"><li><b>{{h.13s1t}}</b><span>{{h.13s1d}}</span></li><li><b>{{h.13s2t}}</b><span>{{h.13s2d}}</span></li><li><b>{{h.13s3t}}</b><span>{{h.13s3d}}</span></li></ol>
-        <div class="ctas"><a class="b p" href="#accesso" data-pick="build">{{h.13c}}</a></div>
       </div>
-      {{>v-partner}}
+      <form id="partnership" class="form two" data-source="partner" data-ok="{{pa.ok}}" data-err="{{cta.err}}">
+        <input name="agencyName" type="text" required minlength="2" maxlength="120" autocomplete="organization" placeholder="{{pa.agency}}" aria-label="{{pa.agency}}" class="field" />
+        <input name="fullName" type="text" required minlength="2" maxlength="120" autocomplete="name" placeholder="{{pa.name}}" aria-label="{{pa.name}}" class="field" />
+        <input name="email" type="email" required autocomplete="email" placeholder="{{cta.05}}" aria-label="{{cta.05}}" class="field" />
+        <input name="phone" type="tel" inputmode="tel" required pattern="\+?[0-9 \(\)\.\-]{6,20}" autocomplete="tel" placeholder="{{pa.phone}}" aria-label="{{pa.phone}}" class="field" />
+        <input name="shopUrl" type="text" required pattern="\s*\S+\.\S+\s*" maxlength="255" autocomplete="url" placeholder="{{pa.site}}" aria-label="{{pa.site}}" class="field wide" />
+        <input name="platforms" type="text" maxlength="120" placeholder="{{pa.plat}}" aria-label="{{pa.plat}}" class="field" />
+        <select name="shopsRange" aria-label="{{pa.shops}}" class="field [&>option]:text-black">
+          <option value="" selected>{{pa.shops}}</option>
+          <option value="lte_10">{{pa.s1}}</option>
+          <option value="10_50">{{pa.s2}}</option>
+          <option value="gt_50">{{pa.s3}}</option>
+        </select>
+        <textarea name="message" rows="1" maxlength="1000" placeholder="{{pa.msg}}" aria-label="{{pa.msg}}" class="field wide py-2.5"></textarea>
+        <div class="cf-turnstile wide" data-sitekey="%VITE_TURNSTILE_SITEKEY%"></div>
+        <label class="agree wide"><input type="checkbox" name="consent" required class="mt-1 size-4 accent-primary" /><span>{{pa.consent}} <a href="%VITE_APP_URL%/privacy">{{faq.08}}</a></span></label>
+        <button type="submit" class="b p justify-center wide">{{pa.btn}}</button>
+        <p role="status" class="wide"></p>
+      </form>
     </section>
 
     <section id="accesso" class="scene duo" style="--c:#B48CFF">

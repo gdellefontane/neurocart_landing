@@ -121,7 +121,7 @@ try {
         await p.fill("#email", "test@example.com");
         await p.fill("#shopDomain", "demo.myshopify.com");
         await p.selectOption("#productRange", "100_500");
-        await p.check("input[name=consent]");
+        await p.check("#richiesta input[name=consent]");
         await p.click("form#richiesta button[type=submit]");
         await p.waitForFunction(() => document.querySelector("#richiesta [role=status]").textContent.length > 0);
         check(`${label} form in errore: testo nello status, form visibile e dentro lo schermo (Turnstile 300x65 incluso) (${await p.evaluate(sceneFit)})`, !(await p.evaluate(sceneFit)) && (await p.locator("#richiesta button[type=submit]").isVisible()) && (await p.evaluate(() => document.querySelector("#richiesta .cf-turnstile").getBoundingClientRect().height)) >= 65);
@@ -263,7 +263,7 @@ try {
     await page.fill("#email", "test@example.com");
     await page.fill("#shopDomain", "demo.myshopify.com");
     await page.selectOption("#productRange", "100_500");
-    await page.check("input[name=consent]");
+    await page.check("#richiesta input[name=consent]");
     await page.$eval("#richiesta .cf-turnstile", (n) => n.insertAdjacentHTML("beforeend", '<input type="hidden" name="cf-turnstile-response" value="tok">'));
     await page.click("form#richiesta button[type=submit]");
     await page.waitForSelector("form#richiesta.done");
@@ -273,7 +273,7 @@ try {
       await page.waitForSelector("form#richiesta[data-ok]");
       await page.check(`input[value=${need}]`, { force: true });
       await page.fill("#email", "test@example.com");
-      await page.check("input[name=consent]");
+      await page.check("#richiesta input[name=consent]");
       const state = await page.evaluate(() => ["#shopDomain", "#shopUrl", "#productRange"].map((id) => [!!document.querySelector(id).offsetParent, document.querySelector(id).required && !document.querySelector(id).disabled]));
       if (domain) await page.fill("#shopDomain", "demo.myshopify.com");
       if (site) await page.fill("#shopUrl", "www.demo-shop.it");
@@ -287,9 +287,17 @@ try {
     }
     await page.evaluate(() => scrollTo({ top: [...document.querySelectorAll("section.scene")].findIndex((n) => n.id === "partner") * document.querySelector(".stage").clientHeight, behavior: "instant" }));
     await page.waitForFunction(() => document.querySelector("section.scene.on")?.id === "partner");
-    await page.click("#partner a[data-pick]");
-    await page.waitForFunction(() => document.querySelector("section.scene.on")?.id === "accesso", null, { timeout: 3000 });
-    check(`${code} la CTA della scena partner porta al modulo con "build" già selezionato`, (await page.locator("input[value=build]").isChecked()) && !(await page.locator("#shopDomain").isVisible()));
+    await page.fill("#partnership [name=agencyName]", "Agenzia Demo");
+    await page.fill("#partnership [name=fullName]", "Mario Rossi");
+    await page.fill("#partnership [name=email]", "test@example.com");
+    await page.fill("#partnership [name=phone]", "+39 333 1234567");
+    await page.fill("#partnership [name=shopUrl]", "www.agenzia-demo.it");
+    await page.selectOption("#partnership [name=shopsRange]", "10_50");
+    await page.check("#partnership input[name=consent]");
+    await page.$eval("#partnership .cf-turnstile", (n) => n.insertAdjacentHTML("beforeend", '<input type="hidden" name="cf-turnstile-response" value="tok">'));
+    await page.click("#partnership button[type=submit]");
+    await page.waitForSelector("form#partnership.done");
+    check(`${code} modulo partnership: source partner, campi vuoti omessi, token in turnstileToken`, sent.source === "partner" && sent.agencyName === "Agenzia Demo" && sent.shopUrl === "www.agenzia-demo.it" && sent.shopsRange === "10_50" && !("platforms" in sent) && !("message" in sent) && sent.consent === true && sent.turnstileToken === "tok" && !("cf-turnstile-response" in sent));
   }
 
   const pilotUrl = "http://localhost:4173/pilota-black-friday/?utm_source=linkedin&utm_medium=dm&utm_campaign=pilota_bfcm";

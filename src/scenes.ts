@@ -36,3 +36,10 @@ if (form) {
     return { email: data.get("email"), need: data.get("need"), shopDomain: field("shopDomain"), shopUrl: field("shopUrl"), productRange: field("productRange"), source: "landing", consent: true };
   });
 }
+
+const partner = $<HTMLFormElement>("#partnership");
+bindWaitlist(partner, (data) => ({
+  ...Object.fromEntries([...data].filter(([key, value]) => value !== "" && key !== "cf-turnstile-response")),
+  consent: true,
+  source: partner.dataset.source,
+}));
