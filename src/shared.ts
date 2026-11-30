@@ -23,7 +23,7 @@ export const bindWaitlist = (form: HTMLFormElement, body: (data: FormData) => ob
     const code = res?.ok ? "" : (await res?.json().catch(() => null))?.code;
     const fieldError = form.querySelector<HTMLElement>(`[data-error="${CSS.escape(code ?? "")}"]`);
     form.querySelectorAll<HTMLElement>("[data-error]").forEach((el) => (el.hidden = el !== fieldError));
-    form.querySelectorAll("[aria-describedby]").forEach((el) => el.toggleAttribute("aria-invalid", !!fieldError && el.getAttribute("aria-describedby") === fieldError.id));
+    form.querySelectorAll("[aria-describedby]").forEach((el) => el.setAttribute("aria-invalid", String(!!fieldError && el.getAttribute("aria-describedby") === fieldError.id)));
     form.classList.toggle("done", !!res?.ok);
     form.querySelector("[role=status]")!.textContent = res?.ok ? form.dataset.ok! : fieldError ? "" : form.dataset.err!;
   });
