@@ -20,8 +20,11 @@ export const bindWaitlist = (form: HTMLFormElement, body: (data: FormData) => ob
       body: JSON.stringify({ ...body(data), turnstileToken: data.get("cf-turnstile-response") || undefined }),
     }).catch(() => null);
     if (!res?.ok) window.turnstile?.reset(form.querySelector(".cf-turnstile")!);
+    const code = res?.ok ? "" : (await res?.json().catch(() => null))?.code;
+    const fieldError = form.querySelector<HTMLElement>(`[data-error="${code}"]`);
+    form.querySelectorAll<HTMLElement>("[data-error]").forEach((el) => (el.hidden = el !== fieldError));
     form.classList.toggle("done", !!res?.ok);
-    form.querySelector("[role=status]")!.textContent = res?.ok ? form.dataset.ok! : form.dataset.err!;
+    form.querySelector("[role=status]")!.textContent = res?.ok ? form.dataset.ok! : fieldError ? "" : form.dataset.err!;
   });
 
 export const stage = () => {

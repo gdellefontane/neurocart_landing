@@ -107,6 +107,7 @@
   .fakebar i { width: 0.55rem; height: 0.55rem; border-radius: 9999px; background: var(--color-line); }
 
   .field { height: 3rem; width: 100%; border-radius: var(--radius-lg); border: 1px solid rgba(255, 255, 255, 0.2); background: rgba(255, 255, 255, 0.06); color: inherit; padding-inline: 1rem; }
+  .field-locked { opacity: 0.6; cursor: not-allowed; }
   .hint { display: none; margin-top: 0.5rem; font-size: 0.875rem; color: var(--color-dusk); }
   form:has(#productRange option[value="lte_100"]:checked) .hint { display: block; }
   .seats { font: 600 0.9375rem var(--font-display); }

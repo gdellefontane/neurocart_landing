@@ -10,6 +10,7 @@ const pages: Record<string, Page> = {
   "": { template: "src/page.html", lang: "it", id: "home", pair: "en" },
   en: { template: "src/page.html", lang: "en", id: "home", pair: "" },
   "pilota-black-friday": { template: "src/pilota.html", lang: "it", id: "pilota", listed: false },
+  "pilota-magento": { template: "src/pilota-magento.html", lang: "it", id: "pilota-magento", listed: false },
   "condizioni-pilota": { template: "src/condizioni.html", lang: "it", id: "condizioni", listed: false },
   prezzi: { template: "src/prezzi.html", lang: "it", id: "pricing", pair: "en/pricing" },
   "chatbot-shopify": { template: "src/seo.html", lang: "it", id: "chatbot", pair: "en/shopify-ai-chatbot" },

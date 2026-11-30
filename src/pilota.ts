@@ -54,6 +54,12 @@ $$<HTMLInputElement>("[data-utm]").forEach((input) => {
   const value = params.get(input.dataset.utm!) ?? "";
   input.value = /^[\w.-]{1,64}$/.test(value) ? value : "";
 });
+$$<HTMLInputElement>("[data-partner]").forEach((input) => {
+  const code = (params.get(input.dataset.partner!) ?? "").toUpperCase();
+  if (!/^[A-Z0-9-]{3,16}$/.test(code)) return;
+  Object.assign(input, { value: code, readOnly: true });
+  input.classList.add("field-locked");
+});
 if (closed) {
   $$<HTMLFieldSetElement>("fieldset").forEach((fieldset) => (fieldset.disabled = true));
   form.dataset.ok = form.dataset.okClosed;
@@ -64,7 +70,7 @@ bindWaitlist(form, (data) => ({
   consent: true,
   pilotTerms: data.has("pilotTerms"),
   marketing: data.has("marketing"),
-  source: closed ? "launch" : "pilot",
+  source: form.dataset.source ?? (closed ? "launch" : "pilot"),
 }));
 
 addEventListener("scroll", () => $("#nav").classList.toggle("mini", scrollY > 40), { passive: true });
