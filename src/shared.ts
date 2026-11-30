@@ -21,8 +21,9 @@ export const bindWaitlist = (form: HTMLFormElement, body: (data: FormData) => ob
     }).catch(() => null);
     if (!res?.ok) window.turnstile?.reset(form.querySelector(".cf-turnstile")!);
     const code = res?.ok ? "" : (await res?.json().catch(() => null))?.code;
-    const fieldError = form.querySelector<HTMLElement>(`[data-error="${code}"]`);
+    const fieldError = form.querySelector<HTMLElement>(`[data-error="${CSS.escape(code ?? "")}"]`);
     form.querySelectorAll<HTMLElement>("[data-error]").forEach((el) => (el.hidden = el !== fieldError));
+    form.querySelectorAll("[aria-describedby]").forEach((el) => el.toggleAttribute("aria-invalid", !!fieldError && el.getAttribute("aria-describedby") === fieldError.id));
     form.classList.toggle("done", !!res?.ok);
     form.querySelector("[role=status]")!.textContent = res?.ok ? form.dataset.ok! : fieldError ? "" : form.dataset.err!;
   });

@@ -52,12 +52,12 @@
 
     <section class="sec">
       <div class="wrap">
-        <h2 class="h2" data-split>Sei lavori, un assistente, un abbonamento.</h2>
+        <h2 class="h2" data-split>Sei lavori, un assistente.</h2>
         <p class="prose-p mt-6 max-w-[60ch]" data-reveal>Neurocart si aggiunge al negozio che hai già: non sostituisce niente. Legge catalogo e ordini, impara e lavora da solo, ogni notte.</p>
         <div class="mt-16 grid gap-6 md:grid-cols-2 lg:grid-cols-3" data-reveal-stagger>
-          <article class="card"><h3>Consigli sul negozio</h3><p>Prodotti simili, acquistati insieme e complementari, nello stile del tuo tema.</p></article>
+          <article class="card"><h3>Consigli sul negozio</h3><p>Prodotti simili, acquistati insieme e complementari, con la grafica del tuo negozio.</p></article>
           <article class="card"><h3>Upsell e cross-sell</h3><p>Le proposte giuste nel momento in cui il cliente sta già scegliendo.</p></article>
-          <article class="card"><h3>Chat AI</h3><p>Risponde su taglie, prezzi e disponibilità del tuo catalogo e propone i prodotti.</p></article>
+          <article class="card"><h3>Chat AI</h3><p>Risponde su prodotti, prezzi e disponibilità del tuo catalogo e propone le scelte giuste.</p></article>
           <article class="card"><h3>Passaggio al tuo team</h3><p>Se la domanda è delicata, la conversazione passa a una persona, con tutta la storia.</p></article>
           <article class="card"><h3>Immagini e schede prodotto</h3><p>Da una sola foto, immagini e schede pronte da rivedere.</p></article>
           <article class="card"><h3>Report e assistente</h3><p>Nel pannello, con le azioni da fare ogni settimana.</p></article>
@@ -157,8 +157,8 @@
             </div>
             <div class="md:col-span-2">
               <label for="partnerCode" class="mb-2 block text-sm font-medium">Codice partner (facoltativo)</label>
-              <input id="partnerCode" name="partnerCode" type="text" maxlength="16" autocomplete="off" class="field" data-partner="partner" />
-              <p class="mt-2 text-sm text-primary" data-error="partner_code_invalid" hidden>Codice partner non valido.</p>
+              <input id="partnerCode" name="partnerCode" type="text" maxlength="16" autocomplete="off" class="field" data-partner="partner" aria-describedby="partnerError" />
+              <p id="partnerError" role="alert" class="mt-2 text-sm text-lilac" data-error="partner_code_invalid" hidden>Codice partner non valido. <a class="underline" href="/pilota-magento/">Riapri la pagina senza codice</a> e invia di nuovo.</p>
             </div>
           </fieldset>
           <label class="flex items-start gap-3 text-sm md:col-span-2"><input type="checkbox" name="consent" required class="mt-1 size-4 accent-primary" /><span>Acconsento al trattamento dei miei dati per essere ricontattato sul programma pilota. <a class="underline" href="%VITE_APP_URL%/privacy">{{faq.08}}</a></span></label>
@@ -169,6 +169,7 @@
         </form>
       </div>
     </section>
+    <p class="wrap pb-10 text-sm text-cream/60">Magento è un marchio di Adobe Inc.</p>
   </main>
 
   {{>footer}}
