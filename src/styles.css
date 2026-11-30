@@ -76,6 +76,10 @@
   .night::before { content: ""; position: absolute; inset: -20%; z-index: -2; background: radial-gradient(60% 50% at 75% 25%, var(--color-grounding), transparent 70%), radial-gradient(50% 40% at 15% 85%, color-mix(in srgb, var(--color-grounding) 60%, transparent), transparent 70%); animation: drift 48s ease-in-out infinite alternate; }
   .night::after { content: ""; position: absolute; inset: 0; z-index: -1; opacity: 0.035; pointer-events: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
   .night .card { background: rgba(255, 255, 255, 0.04); border-color: rgba(255, 255, 255, 0.08); }
+  .glass { background: var(--color-night); }
+  .glass .night { background: none; }
+  .glass .night::before, .glass .night::after { content: none; }
+  .glass .card { background: linear-gradient(155deg, #ffffff14, #ffffff04 60%); border-color: #ffffff1f; backdrop-filter: blur(24px) saturate(150%); }
   @keyframes drift { to { transform: translate3d(-6%, 4%, 0) scale(1.08); } }
 
   .mark { display: inline-block; width: 1.75rem; height: 1.3rem; background: currentColor; mask: url(/logo.svg) center / contain no-repeat; }
