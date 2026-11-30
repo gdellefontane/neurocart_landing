@@ -27,19 +27,17 @@ if (form) {
   };
   form.addEventListener("change", syncNeed);
   syncNeed();
-  $$<HTMLAnchorElement>("[data-pick]").forEach((a) => a.addEventListener("click", () => {
-    need.value = a.dataset.pick!;
-    syncNeed();
-  }));
   bindWaitlist(form, (data) => {
     const field = (name: string) => data.get(name) || undefined;
     return { email: data.get("email"), need: data.get("need"), shopDomain: field("shopDomain"), shopUrl: field("shopUrl"), productRange: field("productRange"), source: "landing", consent: true };
   });
 }
 
-const partner = $<HTMLFormElement>("#partnership");
-bindWaitlist(partner, (data) => ({
-  ...Object.fromEntries([...data].filter(([key, value]) => value !== "" && key !== "cf-turnstile-response")),
-  consent: true,
-  source: partner.dataset.source,
-}));
+const partner = document.querySelector<HTMLFormElement>("#partnership");
+if (partner) {
+  bindWaitlist(partner, (data) => ({
+    ...Object.fromEntries([...data].filter(([key, value]) => value !== "" && key !== "cf-turnstile-response")),
+    consent: true,
+    source: "partner",
+  }));
+}

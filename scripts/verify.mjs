@@ -34,7 +34,9 @@ const browser = await chromium.launch();
 const newPage = async (options) => {
   const context = await browser.newContext(options);
   await context.route("https://challenges.cloudflare.com/**", (route) => route.fulfill({ contentType: "application/javascript", body: `document.querySelectorAll(".cf-turnstile").forEach((n) => n.insertAdjacentHTML("afterbegin", '<div style="width:300px;height:65px"></div>'));` }));
-  return context.newPage();
+  const page = await context.newPage();
+  page.on("pageerror", (error) => { throw new Error(`FAIL pageerror: ${error.message}`); });
+  return page;
 };
 const closeAll = () => Promise.all(browser.contexts().map((context) => context.close()));
 const locale = (code) => JSON.parse(readFileSync(`locales/${code}.json`, "utf8"));
@@ -115,6 +117,9 @@ try {
       await p.click(".totop");
       check(`${label} la freccia riporta alla prima scena`, await p.waitForFunction(() => document.querySelectorAll("section.scene")[0].classList.contains("on") && scrollY < 5, null, { timeout: 3000 }).then(() => true).catch(() => false));
       if (home) {
+        await p.evaluate(() => scrollTo({ top: [...document.querySelectorAll("section.scene")].findIndex((s) => s.id === "partner") * document.querySelector(".stage").clientHeight, behavior: "instant" }));
+        await p.waitForFunction(() => document.querySelector("section.scene.on")?.id === "partner");
+        check(`${label} scena partnership dentro lo schermo (${await p.evaluate(sceneFit)})`, !(await p.evaluate(sceneFit)));
         await p.route("**/waitlist", (route) => route.fulfill({ status: 500, body: "{}" }));
         await p.evaluate(() => scrollTo({ top: [...document.querySelectorAll("section.scene")].findIndex((s) => s.id === "accesso") * document.querySelector(".stage").clientHeight, behavior: "instant" }));
         await p.waitForFunction(() => document.querySelector("section.scene.on")?.id === "accesso");

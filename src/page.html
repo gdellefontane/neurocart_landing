@@ -134,7 +134,7 @@
         <p class="lead">{{h.13l}}</p>
         <ol class="how"><li><b>{{h.13s1t}}</b><span>{{h.13s1d}}</span></li><li><b>{{h.13s2t}}</b><span>{{h.13s2d}}</span></li><li><b>{{h.13s3t}}</b><span>{{h.13s3d}}</span></li></ol>
       </div>
-      <form id="partnership" class="form two" data-source="partner" data-ok="{{pa.ok}}" data-err="{{cta.err}}">
+      <form id="partnership" class="form two" data-ok="{{pa.ok}}" data-err="{{cta.err}}">
         <input name="agencyName" type="text" required minlength="2" maxlength="120" autocomplete="organization" placeholder="{{pa.agency}}" aria-label="{{pa.agency}}" class="field" />
         <input name="fullName" type="text" required minlength="2" maxlength="120" autocomplete="name" placeholder="{{pa.name}}" aria-label="{{pa.name}}" class="field" />
         <input name="email" type="email" required autocomplete="email" placeholder="{{cta.05}}" aria-label="{{cta.05}}" class="field" />
@@ -147,7 +147,7 @@
           <option value="10_50">{{pa.s2}}</option>
           <option value="gt_50">{{pa.s3}}</option>
         </select>
-        <textarea name="message" rows="1" maxlength="1000" placeholder="{{pa.msg}}" aria-label="{{pa.msg}}" class="field wide py-2.5"></textarea>
+        <textarea name="message" rows="2" maxlength="1000" placeholder="{{pa.msg}}" aria-label="{{pa.msg}}" class="field wide py-2.5"></textarea>
         <div class="cf-turnstile wide" data-sitekey="%VITE_TURNSTILE_SITEKEY%"></div>
         <label class="agree wide"><input type="checkbox" name="consent" required class="mt-1 size-4 accent-primary" /><span>{{pa.consent}} <a href="%VITE_APP_URL%/privacy">{{faq.08}}</a></span></label>
         <button type="submit" class="b p justify-center wide">{{pa.btn}}</button>
