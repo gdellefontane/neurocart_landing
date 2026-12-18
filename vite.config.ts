@@ -38,7 +38,7 @@ const twins = (dir: string) => (pages[dir].lang === "it" ? [dir, pages[dir].pair
 const render = (html: string, dir: string): string => {
   const { lang, id = "", pair } = pages[dir];
   const [it, en] = pair === undefined ? [dir, dir] : twins(dir);
-  const vars: Record<string, string> = { url: url(dir), it: url(it), en: url(en), otherLang: lang === "it" ? "en" : "it", ...(pair === undefined ? {} : { other: `/${pair && `${pair}/`}` }) };
+  const vars: Record<string, string> = { url: url(dir), offer: id === "home" ? "#prezzi" : locales[lang]["u.pricing"], it: url(it), en: url(en), otherLang: lang === "it" ? "en" : "it", ...(pair === undefined ? {} : { other: `/${pair && `${pair}/`}` }) };
   return html.replace(/\{\{(>?)([\w.$@-]+)\}\}/g, (_match, partial: string, key: string) => {
     if (key.startsWith("@")) {
       if (!(key.slice(1) in vars)) throw new Error(`Variabile sconosciuta in ${dir || "home"}: ${key}`);

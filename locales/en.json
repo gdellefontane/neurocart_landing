@@ -328,7 +328,7 @@
   "u.insights": "/en/shopify-ai-insights/",
   "u.pricing": "/en/pricing/",
   "seo.pricing.title": "Neurocart pricing: plans, conversations and credits",
-  "seo.pricing.desc": "Base, Pro and Enterprise plans for Shopify: included conversations, credits, packs and automatic top-up. Clear pricing, no surprises.",
+  "seo.pricing.desc": "Base, Pro and Enterprise plans: included conversations, credits, packs and automatic top-up. Launch offer: half price for the first 12 months.",
   "seo.pricing.crumb": "Pricing",
   "pr.n1": "Plans",
   "pr.n2": "Conversations",
@@ -565,5 +565,18 @@
   "pa.msg": "Message (optional)",
   "pa.consent": "I agree to the processing of my data so I can be contacted about the partnership.",
   "pa.btn": "Become a partner",
-  "pa.ok": "Thank you. We'll call you to get to know each other and give you your partner code."
+  "pa.ok": "Thank you. We'll call you to get to know each other and give you your partner code.",
+  "off.pct": "−50%",
+  "off.bar": "Launch offer: half price for the first 12 months",
+  "off.barm": "Half price for the first 12 months",
+  "off.cta": "See pricing →",
+  "off.ttl": "Launch offer:",
+  "off.ttl2": "for the first 12 months",
+  "pl.bw": "€158",
+  "pl.pw": "€198",
+  "pl.bf": "for the first 12 months, <span class=\"nw\">then €158 / month</span>",
+  "pl.pf": "for the first 12 months, <span class=\"nw\">then €198 / month</span>",
+  "pr.7q5": "What happens after 12 months?",
+  "pr.7a5": "The plan moves to full price: €158 a month for Base, €198 for Pro. We remind you first by email and you can cancel anytime.",
+  "deal": "From €79 a month instead of <s>€158</s>, for the first 12 months"
 }

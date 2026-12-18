@@ -161,6 +161,13 @@ try {
     if (path.startsWith("/prezzi") || path.startsWith("/en/pricing")) {
       check(`${path} scena incluso con le 10 voci, scena crediti con le 4 righe dei costi, nessuna demo crediti`, (await live.locator("#incluso .rates li").count()) === 10 && (await live.locator("#crediti .rates li").count()) === 4 && (await live.locator("#crediti .win").count()) === 0 && (await live.locator('#links a[href="#incluso"]').count()) === 1);
     }
+    check(`${path} fascia dell'offerta in cima, fissa e sopra la nav`, (await live.locator(".offerbar").count()) === 1 && (await live.$eval(".offerbar", (n) => getComputedStyle(n).position)) === "fixed");
+    if (home || path.startsWith("/prezzi") || path.startsWith("/en/pricing")) {
+      check(`${path} 2 prezzi pieni barrati e riga "poi" su Base e Pro`, (await live.locator(".plan .pp s").count()) === 2 && (await live.locator(".plan .pf").count()) === 2);
+    }
+    if (path.startsWith("/prezzi") || path.startsWith("/en/pricing")) {
+      check(`${path} FAQ con la domanda sui 12 mesi`, (await live.locator("details[name=faq]").count()) === 5);
+    }
     const navLinks = await live.$$eval("#links a", (nodes) => nodes.map((n) => n.getAttribute("href")));
     const order = await live.$$eval("section.scene", (nodes) => nodes.map((n) => n.id));
     let linkOk = navLinks.length > 0;
