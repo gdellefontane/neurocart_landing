@@ -39,7 +39,7 @@
         <ol class="how"><li><b>{{h.2s1t}}</b><span>{{h.2s1d}}</span></li><li><b>{{h.2s2t}}</b><span>{{h.2s2d}}</span></li><li><b>{{h.2s3t}}</b><span>{{h.2s3d}}</span></li><li><b>{{h.2s4t}}</b><span>{{h.2s4d}}</span></li></ol>
         <div class="ctas"><a class="b p" href="#accesso" data-cta data-install="{{cta.install}}">{{nav.08}}</a><a class="more" href="{{u.upsell}}#come">{{h.2m}} →</a></div>
       </div>
-      {{>v-related}}
+      {{>v-sectors}}
     </section>
 
     <section id="chat" class="scene svc" data-nav="{{h.n2}}" style="--c:#6FA6FF">
@@ -49,7 +49,7 @@
         <ol class="how"><li><b>{{h.3s1t}}</b><span>{{h.3s1d}}</span></li><li><b>{{h.3s2t}}</b><span>{{h.3s2d}}</span></li><li><b>{{h.3s3t}}</b><span>{{h.3s3d}}</span></li><li><b>{{h.3s4t}}</b><span>{{h.3s4d}}</span></li></ol>
         <div class="ctas"><a class="b p" href="#accesso" data-cta data-install="{{cta.install}}">{{nav.08}}</a><a class="more" href="{{u.chatbot}}#come">{{h.3m}} →</a></div>
       </div>
-      {{>v-chatbot}}
+      {{>v-chats}}
     </section>
 
     <section id="contenuti" class="scene svc" data-nav="{{h.n3}}" style="--c:#FFA35C">
@@ -193,7 +193,7 @@
         </fieldset>
         <div class="slot">
           <div data-need="neurocart"><label for="shopDomain">{{cta.07}}</label>
-          <input id="shopDomain" name="shopDomain" type="text" required autocomplete="off" placeholder="{{cta.07.placeholder}}" class="field" /></div>
+          <input id="shopDomain" name="shopDomain" type="text" pattern="\s*\S+\.\S+\s*" required autocomplete="off" placeholder="{{cta.07.placeholder}}" class="field" /></div>
           <div data-need="consulting migrate" hidden><label for="shopUrl">{{cta.site}}</label>
           <input id="shopUrl" name="shopUrl" type="text" pattern="\s*\S+\.\S+\s*" maxlength="255" autocomplete="url" placeholder="{{cta.site.placeholder}}" class="field" disabled /></div>
           <p data-need="build" hidden>{{cta.build}}</p>

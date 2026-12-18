@@ -44,14 +44,20 @@ export const stage = () => {
     timers.forEach(clearTimeout);
     clearTimeout(auto);
     timers = [];
-    const seq = [...scene.querySelectorAll<HTMLElement>("[data-seq]")].filter((el) => el.getClientRects().length).sort((a, b) => +a.dataset.seq! - +b.dataset.seq!);
+    const all = [...scene.querySelectorAll<HTMLElement>("[data-seq]")];
+    const chats = [...scene.querySelectorAll(".chatb")];
     const loop = () => {
-      seq.forEach((el) => el.classList.remove("in"));
-      seq.forEach((el, k) => timers.push(setTimeout(() => el.classList.add("in"), 500 + k * 900)));
-      timers.push(setTimeout(loop, 500 + seq.length * 900 + 3800));
+      all.forEach((el) => el.classList.remove("in"));
+      const seq = all.filter((el) => el.getClientRects().length).sort((a, b) => +a.dataset.seq! - +b.dataset.seq!);
+      seq.forEach((el, k) => (k ? timers.push(setTimeout(() => el.classList.add("in"), k * 900)) : el.classList.add("in")));
+      timers.push(setTimeout(() => {
+        const at = chats.findIndex((c) => c.classList.contains("on"));
+        chats.forEach((c, k) => c.classList.toggle("on", k === (at + 1) % chats.length));
+        loop();
+      }, seq.length * 900 + 3800));
     };
-    if (seq.length && !REDUCED) loop();
-    else seq.forEach((el) => el.classList.add("in"));
+    if (all.length && !REDUCED) loop();
+    else all.forEach((el) => el.classList.add("in"));
     const chips = scene.querySelector<HTMLElement>("[data-cycle]");
     if (!chips) return;
     const rows = [...scene.querySelectorAll(".sets .row")];

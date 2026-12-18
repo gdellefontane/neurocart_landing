@@ -1,5 +1,5 @@
 import { chromium } from "playwright";
-import { readFileSync, readdirSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { preview } from "vite";
 
 const passed = [];
@@ -68,7 +68,12 @@ try {
   const moves = { "chatbot-shopify": "chatbot-ecommerce", "upsell-cross-sell-shopify": "upsell-cross-sell", "contenuti-ai-shopify": "foto-prodotto-ai", "insights-shopify": "insights", "come-aumentare-scontrino-medio-shopify": "come-aumentare-lo-scontrino-medio", "en/shopify-ai-chatbot": "en/ai-chatbot", "en/shopify-upsell-cross-sell": "en/upsell-cross-sell", "en/shopify-ai-product-content": "en/ai-product-content", "en/shopify-ai-insights": "en/ai-insights", "en/shopify-related-products": "en/related-products" };
   const redirects = readFileSync("dist/_redirects", "utf8");
   const htmlFiles = readdirSync("dist", { recursive: true }).filter((file) => file.endsWith(".html"));
-  check("_redirects: 301 per ogni vecchio indirizzo (con e senza barra), sitemap con lastmod e nessun link ai vecchi indirizzi nelle pagine", Object.entries(moves).every(([old, now]) => [`/${old}`, `/${old}/`].every((from) => redirects.includes(`${from} /${now}/ 301\n`))) && (sitemap.match(/<lastmod>\d{4}-\d\d-\d\d<\/lastmod>/g) ?? []).length === pages.length && !htmlFiles.some((file) => Object.keys(moves).some((old) => readFileSync(`dist/${file}`, "utf8").includes(`href="/${old}/"`))));
+  check("_redirects: 301 per ogni vecchio indirizzo (con e senza barra)", Object.entries(moves).every(([old, now]) => [`/${old}`, `/${old}/`].every((from) => redirects.includes(`${from} /${now}/ 301\n`))));
+  check("sitemap: ogni pagina ha lastmod", (sitemap.match(/<lastmod>\d{4}-\d\d-\d\d<\/lastmod>/g) ?? []).length === pages.length);
+  check("nessun link ai vecchi indirizzi nelle pagine", !htmlFiles.some((file) => Object.keys(moves).some((old) => readFileSync(`dist/${file}`, "utf8").includes(`href="/${old}`))));
+  const cutFiles = ["backpack", "beanie", "board", "crewneck", "hoodie", "jacket", "plant", "sofa", "speaker1", "speaker2", "sunnies", "vase"].map((n) => `${n}.webp`);
+  check("dist/img/cut ha esattamente i 12 file attesi e non c'è shoot-after", readdirSync("dist/img/cut").sort().join() === cutFiles.join() && !readdirSync("dist", { recursive: true }).some((file) => file.endsWith("shoot-after.webp")));
+  check("ogni <img> delle pagine punta a un file esistente in dist", htmlFiles.every((file) => [...readFileSync(`dist/${file}`, "utf8").matchAll(/<img[^>]*src="(\/[^"]+)"/g)].every(([, src]) => existsSync(`dist${src}`))));
   for (const { path, code, scenes, h1, pair, ld, guide } of pages) {
     const url = `http://localhost:4173${path}`;
     const home = path === "/" || path === "/en/";
@@ -283,15 +288,24 @@ try {
     });
     await page.goto(`http://localhost:4173${path}#accesso`);
     await page.waitForSelector("form#richiesta[data-ok]");
+    const demo = await newPage({ viewport: { width: 1280, height: 800 } });
+    await demo.goto(`http://localhost:4173${path}#vendi`);
+    await demo.waitForFunction(() => document.querySelector("section.scene.on")?.id === "vendi");
+    const chips = demo.locator(".chips[data-cycle] .chip");
+    await chips.nth(1).click();
+    check(`${code} demo dei consigli: 2 settori, il clic sul secondo mostra la riga Moda`, (await chips.count()) === 2 && (await demo.locator(".sets .row.on b").first().textContent()) === locale(code)["s6.0"]);
+    check(`${code} scena chat: 3 conversazioni, una sola visibile`, await demo.$$eval(".chatb", (nodes) => nodes.length === 3 && nodes.filter((n) => getComputedStyle(n).display !== "none").length === 1));
     check(`${code} modulo: 4 scelte (neurocart, consulting, build, migrate), neurocart selezionata`, JSON.stringify(await page.$$eval("input[name=need]", (nodes) => nodes.map((n) => n.value))) === '["neurocart","consulting","build","migrate"]' && (await page.locator("input[value=neurocart]").isChecked()));
     await page.fill("#email", "test@example.com");
-    await page.fill("#shopDomain", "demo.myshopify.com");
+    await page.fill("#shopDomain", "senzapunto");
+    check(`${code} modulo: un indirizzo senza punto non è valido`, !(await page.$eval("#shopDomain", (n) => n.checkValidity())));
+    await page.fill("#shopDomain", "www.demo-shop.it");
     await page.selectOption("#productRange", "100_500");
     await page.check("#richiesta input[name=consent]");
     await page.$eval("#richiesta .cf-turnstile", (n) => n.insertAdjacentHTML("beforeend", '<input type="hidden" name="cf-turnstile-response" value="tok">'));
     await page.click("form#richiesta button[type=submit]");
     await page.waitForSelector("form#richiesta.done");
-    check(`${code} form: testo di successo, consenso e token Turnstile in turnstileToken`, (await page.locator("form#richiesta [role=status]").textContent()).startsWith(ok) && sent.consent === true && sent.source === "landing" && sent.turnstileToken === "tok" && !("cf-turnstile-response" in sent));
+    check(`${code} form: testo di successo, consenso e token Turnstile in turnstileToken`, (await page.locator("form#richiesta [role=status]").textContent()).startsWith(ok) && sent.shopDomain === "www.demo-shop.it" && sent.consent === true && sent.source === "landing" && sent.turnstileToken === "tok" && !("cf-turnstile-response" in sent));
     for (const [need, [domain, site]] of Object.entries({ neurocart: [true, false], consulting: [false, true], build: [false, false], migrate: [false, true] })) {
       await page.reload();
       await page.waitForSelector("form#richiesta[data-ok]");
@@ -299,13 +313,13 @@ try {
       await page.fill("#email", "test@example.com");
       await page.check("#richiesta input[name=consent]");
       const state = await page.evaluate(() => ["#shopDomain", "#shopUrl", "#productRange"].map((id) => [!!document.querySelector(id).offsetParent, document.querySelector(id).required && !document.querySelector(id).disabled]));
-      if (domain) await page.fill("#shopDomain", "demo.myshopify.com");
+      if (domain) await page.fill("#shopDomain", "www.demo-shop.it");
       if (site) await page.fill("#shopUrl", "www.demo-shop.it");
       await page.selectOption("#productRange", "100_500");
       await page.$eval("#richiesta .cf-turnstile", (n) => n.insertAdjacentHTML("beforeend", '<input type="hidden" name="cf-turnstile-response" value="tok">'));
       await page.click("form#richiesta button[type=submit]");
       await page.waitForSelector("form#richiesta.done");
-      check(`${code} modulo "${need}": campi visibili e required giusti, payload con need e solo i campi pertinenti`, JSON.stringify(state) === JSON.stringify([[domain, domain], [site, false], [true, need === "neurocart"]]) && sent.need === need && ("shopDomain" in sent) === domain && sent.shopUrl === (site ? "www.demo-shop.it" : undefined) && sent.productRange === "100_500" && sent.turnstileToken === "tok");
+      check(`${code} modulo "${need}": campi visibili e required giusti, payload con need e solo i campi pertinenti`, JSON.stringify(state) === JSON.stringify([[domain, domain], [site, false], [true, need === "neurocart"]]) && sent.need === need && sent.shopDomain === (domain ? "www.demo-shop.it" : undefined) && sent.shopUrl === (site ? "www.demo-shop.it" : undefined) && sent.productRange === "100_500" && sent.turnstileToken === "tok");
       const [button, success, heading] = texts[code][need === "migrate" ? "build" : need];
       check(`${code} modulo "${need}": titolo, pulsante e messaggio di successo della scelta`, (await page.locator("#accesso h2").textContent()).startsWith(heading) && (await page.locator("#richiesta button[type=submit]").textContent()) === button && (await page.locator("#richiesta [role=status]").textContent()).startsWith(success));
     }
