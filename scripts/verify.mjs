@@ -44,8 +44,8 @@ const locale = (code) => JSON.parse(readFileSync(`locales/${code}.json`, "utf8")
 const keys = (code) => Object.keys(locale(code)).filter((key) => !key.startsWith("seo.")).sort().join();
 const base = "https://www.neurocart.it";
 const pages = [
-  { path: "/", code: "it", scenes: 14, h1: /l'ai che vende/i, pair: "/en/", ld: ["Organization", "SoftwareApplication", "FAQPage"] },
-  { path: "/en/", code: "en", scenes: 14, h1: /the ai that sells/i, pair: "/", ld: ["Organization", "SoftwareApplication", "FAQPage"] },
+  { path: "/", code: "it", scenes: 14, h1: /l'ai che vende/i, pair: "/en/", ld: ["WebSite", "Organization", "SoftwareApplication", "FAQPage"] },
+  { path: "/en/", code: "en", scenes: 14, h1: /the ai that sells/i, pair: "/", ld: ["WebSite", "Organization", "SoftwareApplication", "FAQPage"] },
   { path: "/prezzi/", code: "it", scenes: 7, h1: /un prezzo chiaro/i, pair: "/en/pricing/" },
   { path: "/en/pricing/", code: "en", scenes: 7, h1: /clear pricing/i, pair: "/prezzi/" },
   { path: "/chatbot-ecommerce/", code: "it", scenes: 9, h1: /chatbot ai per ecommerce/i, pair: "/en/ai-chatbot/" },
@@ -69,6 +69,9 @@ try {
   const redirects = readFileSync("dist/_redirects", "utf8");
   const htmlFiles = readdirSync("dist", { recursive: true }).filter((file) => file.endsWith(".html"));
   check("_redirects: 301 per ogni vecchio indirizzo (con e senza barra)", Object.entries(moves).every(([old, now]) => [`/${old}`, `/${old}/`].every((from) => redirects.includes(`${from} /${now}/ 301\n`))));
+  const expired = await newPage();
+  await expired.goto("http://localhost:4173/pilota-black-friday/");
+  check("/pilota-black-friday/ noindex e fuori dalla sitemap", /noindex/.test(await expired.getAttribute("meta[name=robots]", "content")) && !sitemap.includes("/pilota-black-friday/"));
   check("sitemap: ogni pagina ha lastmod", (sitemap.match(/<lastmod>\d{4}-\d\d-\d\d<\/lastmod>/g) ?? []).length === pages.length);
   check("nessun link ai vecchi indirizzi nelle pagine", !htmlFiles.some((file) => Object.keys(moves).some((old) => readFileSync(`dist/${file}`, "utf8").includes(`href="/${old}`))));
   check("in dist/img non esistono earbuds né speaker2", !readdirSync("dist/img", { recursive: true }).some((file) => /(^|\/)(earbuds|speaker2)\.webp$/.test(file)));
@@ -86,6 +89,11 @@ try {
     check(`${path} canonical su se stessa, hreflang ${pair ? "reciproci" : "assenti"}`, (await page.getAttribute("link[rel=canonical]", "href")) === `${base}${path}` && (await page.locator("link[rel=alternate][hreflang]").count()) === (pair ? 3 : 0) && (!pair || (await page.getAttribute("header a[hreflang]", "href")) === pair));
     const types = await page.$$eval('script[type="application/ld+json"]', (nodes) => nodes.map((n) => JSON.parse(n.textContent)["@type"]));
     check(`${path} JSON-LD leggibile (${types.join(", ")})`, JSON.stringify(types) === JSON.stringify(["WebPage", ...(ld ?? (guide ? ["BreadcrumbList", "Article"] : ["BreadcrumbList", "FAQPage"]))]));
+    if (home) {
+      const [site, org] = await page.$$eval('script[type="application/ld+json"]', (nodes) => nodes.map((n) => JSON.parse(n.textContent)).filter((d) => d["@type"] === "WebSite" || d["@type"] === "Organization"));
+      check(`${path} JSON-LD WebSite: nome Neurocart e url della home`, site.name === "Neurocart" && site.url === `${base}/`);
+      check(`${path} JSON-LD Organization: nome Neurocart, ragione sociale, profili sameAs https`, org.name === "Neurocart" && org.legalName === "AI-Commerce S.r.l." && org.sameAs.length > 0 && org.sameAs.every((u) => u.startsWith("https://")));
+    }
     const text = await page.evaluate(() => {
       const root = document.documentElement.cloneNode(true);
       root.querySelectorAll("#in-arrivo, footer p:has(a[href*='shopify.com']), script:not([type='application/ld+json']), style").forEach((n) => n.remove());
