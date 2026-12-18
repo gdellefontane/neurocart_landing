@@ -72,7 +72,7 @@ try {
   check("_redirects: 301 per ogni vecchio indirizzo (con e senza barra)", Object.entries(moves).every(([old, now]) => [`/${old}`, `/${old}/`].every((from) => redirects.includes(`${from} /${now}/ 301\n`))));
   check("sitemap: ogni pagina ha lastmod", (sitemap.match(/<lastmod>\d{4}-\d\d-\d\d<\/lastmod>/g) ?? []).length === pages.length);
   check("nessun link ai vecchi indirizzi nelle pagine", !htmlFiles.some((file) => Object.keys(moves).some((old) => readFileSync(`dist/${file}`, "utf8").includes(`href="/${old}`))));
-  check("in dist/img non esistono shoot-after, earbuds né speaker2", !readdirSync("dist/img", { recursive: true }).some((file) => /(^|\/)(shoot-after|earbuds|speaker2)\.webp$/.test(file)));
+  check("in dist/img non esistono earbuds né speaker2", !readdirSync("dist/img", { recursive: true }).some((file) => /(^|\/)(earbuds|speaker2)\.webp$/.test(file)));
   check("ogni <img> delle pagine punta a un file esistente in dist", htmlFiles.every((file) => [...readFileSync(`dist/${file}`, "utf8").matchAll(/<img[^>]*src="(\/[^"]+)"/g)].every(([, src]) => existsSync(`dist${src}`))));
   for (const { path, code, scenes, h1, pair, ld, guide } of pages) {
     const url = `http://localhost:4173${path}`;
@@ -157,6 +157,17 @@ try {
         }
       }
       check(`${label} zero overflow orizzontale, nav senza overflow e a tutta larghezza`, await p.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth && document.querySelector("#nav").scrollWidth <= document.querySelector("#nav").clientWidth && Math.round(document.querySelector("#nav").getBoundingClientRect().width) === innerWidth));
+      if (home) {
+        await p.evaluate(() => scrollTo({ top: [...document.querySelectorAll("section.scene")].findIndex((s) => s.id === "contenuti") * document.querySelector(".stage").clientHeight, behavior: "instant" }));
+        await p.waitForFunction(() => document.querySelector("section.scene.on")?.id === "contenuti");
+        const ba = await p.evaluate(() => {
+          const win = document.querySelector("#contenuti .win").getBoundingClientRect();
+          const imgs = [...document.querySelectorAll("#contenuti .ba img")];
+          return imgs.length === 2 && imgs.every((img) => { const r = img.getBoundingClientRect(); return img.naturalWidth > 0 && r.width > 0 && r.left >= win.left && r.right <= win.right && r.top >= win.top && r.bottom <= win.bottom; });
+        });
+        check(`${label} scena contenuti: 2 immagini prima/dopo caricate e dentro il riquadro`, ba);
+        check(`${label} #partner viene dopo #accesso`, await p.evaluate(() => !!(document.querySelector("#accesso").compareDocumentPosition(document.querySelector("#partner")) & Node.DOCUMENT_POSITION_FOLLOWING)));
+      }
       check(`${label} nav in vetro scuro e sfondo fisso`, (await p.evaluate(navIsDarkGlass)) && (await p.evaluate(() => getComputedStyle(document.querySelector(".bg")).position)) === "fixed");
       await p.context().close();
     }
@@ -317,6 +328,7 @@ try {
     const chips = demo.locator(".chips[data-cycle] .chip");
     await chips.nth(1).click();
     check(`${code} demo dei consigli: 2 settori, il clic sul secondo mostra la riga Moda`, (await chips.count()) === 2 && (await demo.locator(".sets .row.on b").first().textContent()) === locale(code)["s6.0"]);
+    check(`${code} demo dei consigli: il testo "in qualsiasi settore" è visibile nella scena`, await demo.locator("#vendi .secs span").isVisible() && (await demo.locator("#vendi .secs span").textContent()) === locale(code)["sec.any"]);
     check(`${code} scena chat: 3 conversazioni, una sola visibile`, await demo.$$eval(".chatb", (nodes) => nodes.length === 3 && nodes.filter((n) => getComputedStyle(n).display !== "none").length === 1));
     const chat = await newPage({ viewport: { width: 1280, height: 800 } });
     await chat.goto(`http://localhost:4173${path}#chat`);
