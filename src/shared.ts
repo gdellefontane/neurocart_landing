@@ -39,8 +39,10 @@ export const stage = () => {
 
   let current = -1;
   let timers: ReturnType<typeof setTimeout>[] = [];
+  let auto: ReturnType<typeof setTimeout>;
   const play = (scene: HTMLElement) => {
     timers.forEach(clearTimeout);
+    clearTimeout(auto);
     timers = [];
     const seq = [...scene.querySelectorAll<HTMLElement>("[data-seq]")].filter((el) => el.getClientRects().length).sort((a, b) => +a.dataset.seq! - +b.dataset.seq!);
     const loop = () => {
@@ -51,17 +53,36 @@ export const stage = () => {
     if (seq.length && !REDUCED) loop();
     else seq.forEach((el) => el.classList.add("in"));
     const chips = scene.querySelector<HTMLElement>("[data-cycle]");
-    if (!chips || REDUCED) return;
+    if (!chips) return;
     const rows = [...scene.querySelectorAll(".sets .row")];
     const items = [...chips.children];
+    const step = +chips.dataset.cycle! || 2600;
     let k = 0;
-    const tick = () => {
-      k = (k + 1) % items.length;
-      items.forEach((chip, j) => chip.classList.toggle("on", j === k));
-      rows.forEach((row, j) => row.classList.toggle("on", j === k));
-      timers.push(setTimeout(tick, 2600));
+    const pick = (j: number) => {
+      k = j;
+      items.forEach((chip, n) => {
+        chip.classList.toggle("on", n === k);
+        chip.querySelector("[role=tab]")?.setAttribute("aria-selected", String(n === k));
+      });
+      rows.forEach((row, n) => row.classList.toggle("on", n === k));
     };
-    timers.push(setTimeout(tick, 2600));
+    pick(0);
+    const tick = () => {
+      pick((k + 1) % items.length);
+      auto = setTimeout(tick, step);
+    };
+    const choose = (e: Event) => {
+      const j = items.findIndex((item) => item.contains(e.target as Node));
+      if (j < 0) return;
+      clearTimeout(auto);
+      pick(j);
+    };
+    chips.onclick = chips.onpointerover = choose;
+    chips.querySelectorAll<HTMLElement>("button").forEach((button) => (button.onfocus = choose));
+    chips.onpointerleave = (e) => {
+      if (e.pointerType === "mouse" && !REDUCED) auto = setTimeout(tick, step);
+    };
+    if (!REDUCED) auto = setTimeout(tick, step);
   };
 
   const show = (n: number) => {

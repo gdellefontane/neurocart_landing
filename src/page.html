@@ -115,11 +115,32 @@
       <div class="calm">
         <p class="ey">{{nav.06}}</p>
         <h2>{{h.10a}} <em>{{h.10b}}</em></h2>
-        <ol class="three plain soon">
-          <li><i class="tag">{{nav.06}}</i><b>{{soon.02}}</b><span>{{h.10d1}}</span></li>
-          <li><i class="tag">{{nav.06}}</i><b>{{soon.04}}</b><span>{{h.10d2}}</span></li>
-          <li><i class="tag">{{nav.06}}</i><b>{{soon.06}}</b><span>{{h.10d3}}</span></li>
+        <div class="soonwrap">
+        <ol class="plain soon" role="tablist" data-cycle="5000">
+          <li class="on"><button class="tag" role="tab" id="t-0" aria-selected="true" aria-controls="ex-0">{{pf.t}}</button>
+            <div class="st on"><small>{{pf.now}}</small><b>{{pf.nowv}}</b></div>
+            <div class="st"><small>{{pf.next}}</small><b>{{pf.nextv}}</b></div></li>
+          <li><button class="tag" role="tab" id="t-1" aria-selected="false" aria-controls="ex-1">{{pb.t}}</button>
+            <div class="st"><small>{{pf.next}}</small><em>{{pb.l}}</em></div></li>
+          <li><button class="tag" role="tab" id="t-2" aria-selected="false" aria-controls="ex-2">{{ch.t}}</button>
+            <div class="st"><small>{{pf.next}}</small><b>{{soon.02}}</b><em>{{h.10d1}}</em><b>{{soon.04}}</b><em>{{h.10d2}}</em><b>{{soon.06}}</b><em>{{h.10d3}}</em></div></li>
         </ol>
+        <div class="ex sets">
+          <div id="ex-0" role="tabpanel" class="row on" aria-labelledby="t-0">
+            <div class="st"><small>{{pf.next}}</small></div>
+            <ul class="grid3"><li><b>{{ex.woo}}</b><span>{{ex.rec}}</span><span>{{ex.chat}}</span><span>{{ex.rep}}</span></li><li><b>{{ex.mag}}</b><span>{{ex.rec}}</span><span>{{ex.chat}}</span><span>{{ex.rep}}</span></li><li><b>{{ex.pre}}</b><span>{{ex.rec}}</span><span>{{ex.chat}}</span><span>{{ex.rep}}</span></li></ul>
+            <p class="exn">{{ex.p0}}</p>
+          </div>
+          <div id="ex-1" role="tabpanel" class="row" aria-labelledby="t-1">
+            <ol class="flow"><li>{{ex.v0}}</li><li>{{ex.v1}}</li><li>{{ex.v2}}</li><li>{{ex.v3}}</li><li class="end">{{ex.v4}}</li></ol>
+            <p class="exn">{{ex.p1}}</p>
+          </div>
+          <div id="ex-2" role="tabpanel" class="row" aria-labelledby="t-2">
+            <div class="msgs"><div class="bub u">{{ex.q}}</div><div class="bub bt">{{ex.a}}</div></div>
+            <p class="exn">{{ex.p2}}</p>
+          </div>
+        </div>
+        </div>
       </div>
     </section>
 
