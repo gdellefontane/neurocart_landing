@@ -47,7 +47,7 @@ const render = (html: string, dir: string): string => {
     if (partial) {
       const name = key.replace("$id", id).replace("$lang", lang);
       const file = `src/partials/${name}.html`;
-      const optional = (name.startsWith("pair-") && pair === undefined) || (name.startsWith("legal-") && !existsSync(file));
+      const optional = (name.startsWith("pair-") && pair === undefined) || (/^(legal|more)-/.test(name) && !existsSync(file));
       return optional ? "" : render(readFileSync(file, "utf8"), dir);
     }
     const full = key.startsWith("p.") ? `seo.${id}.${key.slice(2)}` : key;

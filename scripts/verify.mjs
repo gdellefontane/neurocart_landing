@@ -48,8 +48,8 @@ const pages = [
   { path: "/en/", code: "en", scenes: 14, h1: /the ai that sells/i, pair: "/", ld: ["Organization", "SoftwareApplication", "FAQPage"] },
   { path: "/prezzi/", code: "it", scenes: 7, h1: /un prezzo chiaro/i, pair: "/en/pricing/" },
   { path: "/en/pricing/", code: "en", scenes: 7, h1: /clear pricing/i, pair: "/prezzi/" },
-  { path: "/chatbot-ecommerce/", code: "it", scenes: 7, h1: /chatbot ai per shopify/i, pair: "/en/ai-chatbot/" },
-  { path: "/en/ai-chatbot/", code: "en", scenes: 7, h1: /ai chatbot for shopify/i, pair: "/chatbot-ecommerce/" },
+  { path: "/chatbot-ecommerce/", code: "it", scenes: 9, h1: /chatbot ai per ecommerce/i, pair: "/en/ai-chatbot/" },
+  { path: "/en/ai-chatbot/", code: "en", scenes: 9, h1: /ai chatbot for your ecommerce website/i, pair: "/chatbot-ecommerce/" },
   { path: "/upsell-cross-sell/", code: "it", scenes: 7, h1: /upsell e cross-sell su shopify/i, pair: "/en/upsell-cross-sell/" },
   { path: "/en/upsell-cross-sell/", code: "en", scenes: 7, h1: /upsell and cross-sell for shopify/i, pair: "/upsell-cross-sell/" },
   { path: "/en/related-products/", code: "en", scenes: 7, h1: /shopify related products/i },
@@ -59,6 +59,7 @@ const pages = [
   { path: "/en/ai-insights/", code: "en", scenes: 7, h1: /shopify store's report/i, pair: "/insights/" },
   { path: "/come-aumentare-lo-scontrino-medio/", code: "it", scenes: 14, h1: /come aumentare lo scontrino medio su shopify/i, guide: true },
 ];
+const withoutPlatform = ["/chatbot-ecommerce/", "/en/ai-chatbot/"];
 const viewports = [[1440, 900], [1536, 730], [1366, 625], [1280, 800], [1024, 768], [412, 839], [390, 844], [390, 664], [360, 640]];
 const states = { aperto: "2026-10-20T12:00:00+02:00", chiuso: "2026-10-26T00:00:00+01:00" };
 
@@ -87,7 +88,7 @@ try {
     check(`${path} canonical su se stessa, hreflang ${pair ? "reciproci" : "assenti"}`, (await page.getAttribute("link[rel=canonical]", "href")) === `${base}${path}` && (await page.locator("link[rel=alternate][hreflang]").count()) === (pair ? 3 : 0) && (!pair || (await page.getAttribute("header a[hreflang]", "href")) === pair));
     const types = await page.$$eval('script[type="application/ld+json"]', (nodes) => nodes.map((n) => JSON.parse(n.textContent)["@type"]));
     check(`${path} JSON-LD leggibile (${types.join(", ")})`, JSON.stringify(types) === JSON.stringify(["WebPage", ...(ld ?? (guide ? ["BreadcrumbList", "Article"] : ["BreadcrumbList", "FAQPage"]))]));
-    if (home || path.startsWith("/prezzi") || path.startsWith("/en/pricing")) {
+    if (home || path.startsWith("/prezzi") || path.startsWith("/en/pricing") || withoutPlatform.includes(path)) {
       const text = await page.evaluate(() => {
         const root = document.documentElement.cloneNode(true);
         root.querySelectorAll("#in-arrivo, footer p:has(a[href*='shopify.com']), script:not([type='application/ld+json']), style").forEach((n) => n.remove());
