@@ -78,6 +78,14 @@ try {
     check(`${path} canonical su se stessa, hreflang ${pair ? "reciproci" : "assenti"}`, (await page.getAttribute("link[rel=canonical]", "href")) === `${base}${path}` && (await page.locator("link[rel=alternate][hreflang]").count()) === (pair ? 3 : 0) && (!pair || (await page.getAttribute("header a[hreflang]", "href")) === pair));
     const types = await page.$$eval('script[type="application/ld+json"]', (nodes) => nodes.map((n) => JSON.parse(n.textContent)["@type"]));
     check(`${path} JSON-LD leggibile (${types.join(", ")})`, JSON.stringify(types) === JSON.stringify(["WebPage", ...(ld ?? (guide ? ["BreadcrumbList", "Article"] : ["BreadcrumbList", "FAQPage"]))]));
+    if (home || path.startsWith("/prezzi") || path.startsWith("/en/pricing")) {
+      const text = await page.evaluate(() => {
+        const root = document.documentElement.cloneNode(true);
+        root.querySelectorAll("#in-arrivo, footer p:has(a[href*='shopify.com']), script:not([type='application/ld+json']), style").forEach((n) => n.remove());
+        return [root.textContent, ...[...root.querySelectorAll("meta[content]")].map((m) => m.content)].join(" ");
+      });
+      check(`${path} "Shopify" solo nel blocco Piattaforme e nelle note legali (testi, meta, JSON-LD)`, !/shopify/i.test(text));
+    }
     if (!guide) {
       const visible = await page.$$eval("details", (nodes) => nodes.map((d) => [d.querySelector("summary").textContent.trim(), d.querySelector("p").textContent.trim()]));
       const faq = await page.$$eval('script[type="application/ld+json"]', (nodes) => JSON.parse(nodes.at(-1).textContent).mainEntity.map((q) => [q.name, q.acceptedAnswer.text]));

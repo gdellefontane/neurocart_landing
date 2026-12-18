@@ -444,6 +444,7 @@ svg.sp { flex: 1; min-height: 0; width: 100%; }
   .links { order: 3; flex-basis: 100%; margin: 0 -14px; padding: 0 8px; overflow-x: auto; scrollbar-width: none; }
   .links a { padding: 9px 10px 11px; font-size: 13.5px; }
   .nav .b.p { min-height: 40px; padding: 0 16px; }
+  .nwm { white-space: nowrap; }
   .scene, html.js .scene { padding: calc(108px + var(--ob)) 18px 14px; align-items: center; }
   .scene h1 { font-size: 2.6rem; }
   .lead { margin-top: 12px; font-size: .97rem; }
