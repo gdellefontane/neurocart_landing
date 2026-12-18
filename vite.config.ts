@@ -13,17 +13,17 @@ const pages: Record<string, Page> = {
   "pilota-magento": { template: "src/pilota-magento.html", lang: "it", id: "pilota-magento", listed: false },
   "condizioni-pilota": { template: "src/condizioni.html", lang: "it", id: "condizioni", listed: false },
   prezzi: { template: "src/prezzi.html", lang: "it", id: "pricing", pair: "en/pricing" },
-  "chatbot-shopify": { template: "src/seo.html", lang: "it", id: "chatbot", pair: "en/shopify-ai-chatbot" },
-  "upsell-cross-sell-shopify": { template: "src/seo.html", lang: "it", id: "upsell", pair: "en/shopify-upsell-cross-sell" },
-  "contenuti-ai-shopify": { template: "src/seo.html", lang: "it", id: "content", pair: "en/shopify-ai-product-content" },
-  "insights-shopify": { template: "src/seo.html", lang: "it", id: "insights", pair: "en/shopify-ai-insights" },
-  "come-aumentare-scontrino-medio-shopify": { template: "src/guida.html", lang: "it", id: "guide" },
+  "chatbot-ecommerce": { template: "src/seo.html", lang: "it", id: "chatbot", pair: "en/ai-chatbot" },
+  "upsell-cross-sell": { template: "src/seo.html", lang: "it", id: "upsell", pair: "en/upsell-cross-sell" },
+  "foto-prodotto-ai": { template: "src/seo.html", lang: "it", id: "content", pair: "en/ai-product-content" },
+  "insights": { template: "src/seo.html", lang: "it", id: "insights", pair: "en/ai-insights" },
+  "come-aumentare-lo-scontrino-medio": { template: "src/guida.html", lang: "it", id: "guide" },
   "en/pricing": { template: "src/prezzi.html", lang: "en", id: "pricing", pair: "prezzi" },
-  "en/shopify-ai-chatbot": { template: "src/seo.html", lang: "en", id: "chatbot", pair: "chatbot-shopify" },
-  "en/shopify-upsell-cross-sell": { template: "src/seo.html", lang: "en", id: "upsell", pair: "upsell-cross-sell-shopify" },
-  "en/shopify-ai-product-content": { template: "src/seo.html", lang: "en", id: "content", pair: "contenuti-ai-shopify" },
-  "en/shopify-ai-insights": { template: "src/seo.html", lang: "en", id: "insights", pair: "insights-shopify" },
-  "en/shopify-related-products": { template: "src/seo.html", lang: "en", id: "related" },
+  "en/ai-chatbot": { template: "src/seo.html", lang: "en", id: "chatbot", pair: "chatbot-ecommerce" },
+  "en/upsell-cross-sell": { template: "src/seo.html", lang: "en", id: "upsell", pair: "upsell-cross-sell" },
+  "en/ai-product-content": { template: "src/seo.html", lang: "en", id: "content", pair: "foto-prodotto-ai" },
+  "en/ai-insights": { template: "src/seo.html", lang: "en", id: "insights", pair: "insights" },
+  "en/related-products": { template: "src/seo.html", lang: "en", id: "related" },
 };
 
 const ids = Object.fromEntries(["it", "en"].map((lang) => [lang, new Set(Object.keys(locales[lang]).filter((key) => key.startsWith("seo.")).map((key) => key.split(".")[1]))]));
@@ -63,7 +63,7 @@ ${Object.entries(pages)
   .filter(([, page]) => page.listed !== false)
   .map(([dir, { pair }]) => {
     const [it, en] = twins(dir);
-    return `  <url>\n    <loc>${url(dir)}</loc>\n${pair === undefined ? "" : alternate("it", it) + alternate("en", en) + alternate("x-default", it)}  </url>\n`;
+    return `  <url>\n    <loc>${url(dir)}</loc>\n    <lastmod>${new Date().toISOString().slice(0, 10)}</lastmod>\n${pair === undefined ? "" : alternate("it", it) + alternate("en", en) + alternate("x-default", it)}  </url>\n`;
   })
   .join("")}</urlset>`;
 

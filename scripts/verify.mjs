@@ -1,5 +1,5 @@
 import { chromium } from "playwright";
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { preview } from "vite";
 
 const passed = [];
@@ -47,16 +47,16 @@ const pages = [
   { path: "/en/", code: "en", scenes: 14, h1: /the ai that sells/i, pair: "/", ld: ["Organization", "SoftwareApplication", "FAQPage"] },
   { path: "/prezzi/", code: "it", scenes: 7, h1: /un prezzo chiaro/i, pair: "/en/pricing/" },
   { path: "/en/pricing/", code: "en", scenes: 7, h1: /clear pricing/i, pair: "/prezzi/" },
-  { path: "/chatbot-shopify/", code: "it", scenes: 7, h1: /chatbot ai per shopify/i, pair: "/en/shopify-ai-chatbot/" },
-  { path: "/en/shopify-ai-chatbot/", code: "en", scenes: 7, h1: /ai chatbot for shopify/i, pair: "/chatbot-shopify/" },
-  { path: "/upsell-cross-sell-shopify/", code: "it", scenes: 7, h1: /upsell e cross-sell su shopify/i, pair: "/en/shopify-upsell-cross-sell/" },
-  { path: "/en/shopify-upsell-cross-sell/", code: "en", scenes: 7, h1: /upsell and cross-sell for shopify/i, pair: "/upsell-cross-sell-shopify/" },
-  { path: "/en/shopify-related-products/", code: "en", scenes: 7, h1: /shopify related products/i },
-  { path: "/contenuti-ai-shopify/", code: "it", scenes: 7, h1: /descrizioni prodotto con ai per shopify/i, pair: "/en/shopify-ai-product-content/" },
-  { path: "/en/shopify-ai-product-content/", code: "en", scenes: 7, h1: /ai product images and descriptions for shopify/i, pair: "/contenuti-ai-shopify/" },
-  { path: "/insights-shopify/", code: "it", scenes: 7, h1: /report del tuo negozio shopify/i, pair: "/en/shopify-ai-insights/" },
-  { path: "/en/shopify-ai-insights/", code: "en", scenes: 7, h1: /shopify store's report/i, pair: "/insights-shopify/" },
-  { path: "/come-aumentare-scontrino-medio-shopify/", code: "it", scenes: 14, h1: /come aumentare lo scontrino medio su shopify/i, guide: true },
+  { path: "/chatbot-ecommerce/", code: "it", scenes: 7, h1: /chatbot ai per shopify/i, pair: "/en/ai-chatbot/" },
+  { path: "/en/ai-chatbot/", code: "en", scenes: 7, h1: /ai chatbot for shopify/i, pair: "/chatbot-ecommerce/" },
+  { path: "/upsell-cross-sell/", code: "it", scenes: 7, h1: /upsell e cross-sell su shopify/i, pair: "/en/upsell-cross-sell/" },
+  { path: "/en/upsell-cross-sell/", code: "en", scenes: 7, h1: /upsell and cross-sell for shopify/i, pair: "/upsell-cross-sell/" },
+  { path: "/en/related-products/", code: "en", scenes: 7, h1: /shopify related products/i },
+  { path: "/foto-prodotto-ai/", code: "it", scenes: 7, h1: /descrizioni prodotto con ai per shopify/i, pair: "/en/ai-product-content/" },
+  { path: "/en/ai-product-content/", code: "en", scenes: 7, h1: /ai product images and descriptions for shopify/i, pair: "/foto-prodotto-ai/" },
+  { path: "/insights/", code: "it", scenes: 7, h1: /report del tuo negozio shopify/i, pair: "/en/ai-insights/" },
+  { path: "/en/ai-insights/", code: "en", scenes: 7, h1: /shopify store's report/i, pair: "/insights/" },
+  { path: "/come-aumentare-lo-scontrino-medio/", code: "it", scenes: 14, h1: /come aumentare lo scontrino medio su shopify/i, guide: true },
 ];
 const viewports = [[1440, 900], [1536, 730], [1366, 625], [1280, 800], [1024, 768], [412, 839], [390, 844], [390, 664], [360, 640]];
 const states = { aperto: "2026-10-20T12:00:00+02:00", chiuso: "2026-10-26T00:00:00+01:00" };
@@ -65,6 +65,10 @@ try {
   check("it.json ed en.json hanno le stesse chiavi (le pagine in una sola lingua escluse)", keys("it") === keys("en"));
   const sitemap = readFileSync("dist/sitemap.xml", "utf8");
   check("sitemap: tutte le pagine elencate, hreflang solo per le coppie", pages.every((p) => sitemap.includes(`<loc>${base}${p.path}</loc>`)) && (sitemap.match(/<loc>/g) ?? []).length === pages.length && (sitemap.match(/<xhtml:link/g) ?? []).length === 3 * pages.filter((p) => p.pair).length);
+  const moves = { "chatbot-shopify": "chatbot-ecommerce", "upsell-cross-sell-shopify": "upsell-cross-sell", "contenuti-ai-shopify": "foto-prodotto-ai", "insights-shopify": "insights", "come-aumentare-scontrino-medio-shopify": "come-aumentare-lo-scontrino-medio", "en/shopify-ai-chatbot": "en/ai-chatbot", "en/shopify-upsell-cross-sell": "en/upsell-cross-sell", "en/shopify-ai-product-content": "en/ai-product-content", "en/shopify-ai-insights": "en/ai-insights", "en/shopify-related-products": "en/related-products" };
+  const redirects = readFileSync("dist/_redirects", "utf8");
+  const htmlFiles = readdirSync("dist", { recursive: true }).filter((file) => file.endsWith(".html"));
+  check("_redirects: 301 per ogni vecchio indirizzo (con e senza barra), sitemap con lastmod e nessun link ai vecchi indirizzi nelle pagine", Object.entries(moves).every(([old, now]) => [`/${old}`, `/${old}/`].every((from) => redirects.includes(`${from} /${now}/ 301\n`))) && (sitemap.match(/<lastmod>\d{4}-\d\d-\d\d<\/lastmod>/g) ?? []).length === pages.length && !htmlFiles.some((file) => Object.keys(moves).some((old) => readFileSync(`dist/${file}`, "utf8").includes(`href="/${old}/"`))));
   for (const { path, code, scenes, h1, pair, ld, guide } of pages) {
     const url = `http://localhost:4173${path}`;
     const home = path === "/" || path === "/en/";
@@ -91,7 +95,7 @@ try {
       const faq = await page.$$eval('script[type="application/ld+json"]', (nodes) => JSON.parse(nodes.at(-1).textContent).mainEntity.map((q) => [q.name, q.acceptedAnswer.text]));
       check(`${path} JSON-LD FAQ coincide con il testo visibile`, home ? JSON.stringify(visible) === JSON.stringify(faq) : JSON.stringify(visible.slice(-faq.length)) === JSON.stringify(faq));
     } else {
-      check(`${path} guida: 1.200-1.800 parole nelle scene e link ai prodotti`, await page.$$eval(".guide", (nodes) => { const words = nodes.map((n) => n.textContent).join(" ").trim().split(/\s+/).length; return words >= 1200 && words <= 1800; }) && (await page.locator('.guide a[href="/upsell-cross-sell-shopify/"], .guide a[href="/chatbot-shopify/"]').count()) >= 2);
+      check(`${path} guida: 1.200-1.800 parole nelle scene e link ai prodotti`, await page.$$eval(".guide", (nodes) => { const words = nodes.map((n) => n.textContent).join(" ").trim().split(/\s+/).length; return words >= 1200 && words <= 1800; }) && (await page.locator('.guide a[href="/upsell-cross-sell/"], .guide a[href="/chatbot-ecommerce/"]').count()) >= 2);
     }
     check(`${path} nessun prezzo per chat in pagina`, !/0[,.]50/.test(html));
     const hrefs = await page.$$eval("a[href^='/']", (nodes) => [...new Set(nodes.map((n) => n.getAttribute("href").split("#")[0].split("?")[0]).filter(Boolean))]);
