@@ -166,7 +166,13 @@ try {
           return imgs.length === 2 && imgs.every((img) => { const r = img.getBoundingClientRect(); return img.naturalWidth > 0 && r.width > 0 && r.left >= win.left && r.right <= win.right && r.top >= win.top && r.bottom <= win.bottom; });
         });
         check(`${label} scena contenuti: 2 immagini prima/dopo caricate e dentro il riquadro`, ba);
-        check(`${label} #partner viene dopo #accesso`, await p.evaluate(() => !!(document.querySelector("#accesso").compareDocumentPosition(document.querySelector("#partner")) & Node.DOCUMENT_POSITION_FOLLOWING)));
+        check(`${label} #partner viene dopo #accesso e prima di #contatti`, await p.evaluate(() => { const after = (a, b) => !!(document.querySelector(a).compareDocumentPosition(document.querySelector(b)) & Node.DOCUMENT_POSITION_FOLLOWING); return after("#accesso", "#partner") && after("#partner", "#contatti"); }));
+        check(`${label} il riquadro di #partner parte sotto la nav`, await p.evaluate(() => parseFloat(getComputedStyle(document.querySelector("#partner"), "::before").top) >= document.querySelector(".nav").getBoundingClientRect().bottom));
+        check(`${label} scena contenuti: due immagini della stessa larghezza e didascalie dentro .ba`, await p.evaluate(() => {
+          const [a, b] = [...document.querySelectorAll("#contenuti .ba img")].map((img) => img.getBoundingClientRect().width);
+          const box = document.querySelector("#contenuti .ba").getBoundingClientRect();
+          return Math.abs(a - b) < 1 && [...document.querySelectorAll("#contenuti .ba .chip")].every((c) => { const r = c.getBoundingClientRect(); return r.left >= box.left && r.right <= box.right; });
+        }));
       }
       check(`${label} nav in vetro scuro e sfondo fisso`, (await p.evaluate(navIsDarkGlass)) && (await p.evaluate(() => getComputedStyle(document.querySelector(".bg")).position)) === "fixed");
       await p.context().close();
