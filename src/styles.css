@@ -279,10 +279,9 @@ html.js .foot { padding-right: 64px; }
 .mini3 { display: flex; gap: 8px; }
 .mini3 .pc { width: 84px; }
 .mini3 .im { flex: none; height: 70px; }
-.ba { --r: min(100cqh - 40px, (100cqw - 72px) / 1.7); flex: 1; min-height: 0; container-type: size; display: flex; align-items: center; justify-content: center; gap: 16px; overflow: hidden; border-radius: 16px; border: 1px solid #ffffff1c; background: #ffffff08; }
+.ba { --r: min(100cqh - 40px, 100cqw - 32px); flex: 1; min-height: 0; container-type: size; display: flex; align-items: center; justify-content: center; gap: 16px; overflow: hidden; border-radius: 16px; border: 1px solid #ffffff1c; background: #ffffff08; }
 .ba figure { position: relative; display: flex; align-items: flex-end; height: var(--r); margin: 0; }
 .ba img { width: var(--r); height: var(--r); border-radius: 12px; border: 1px solid #ffffff1c; }
-.ba figure:first-child img { width: calc(var(--r) * .7); height: calc(var(--r) * .7); }
 .ba .chip { position: absolute; left: 50%; bottom: 0; translate: -50% 50%; white-space: nowrap; background: #000c; }
 .sheet { padding: 12px 14px; border-radius: 14px; border: 1px solid #ffffff1a; background: #ffffff08; font-size: 13px; line-height: 1.5; color: #ffffffd0; }
 .sheet b { display: block; font: 600 14px var(--font-display); color: #fff; }
@@ -460,7 +459,6 @@ svg.sp { flex: 1; min-height: 0; width: 100%; }
   .body { height: min(400px, calc(100svh - 360px)); padding: 12px; gap: 8px; }
   .bar { padding: 9px 12px; }
   .kpis { grid-template-columns: repeat(2, 1fr); }
-  .chips[data-cycle] { display: grid; grid-template-columns: repeat(3, 1fr); }
   .chatb { gap: 0; }
   .chatb .bub { padding: 6px 10px; font-size: 12.5px; }
   .chatb .mini3 .im { height: 36px; }

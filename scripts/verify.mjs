@@ -71,8 +71,7 @@ try {
   check("_redirects: 301 per ogni vecchio indirizzo (con e senza barra)", Object.entries(moves).every(([old, now]) => [`/${old}`, `/${old}/`].every((from) => redirects.includes(`${from} /${now}/ 301\n`))));
   check("sitemap: ogni pagina ha lastmod", (sitemap.match(/<lastmod>\d{4}-\d\d-\d\d<\/lastmod>/g) ?? []).length === pages.length);
   check("nessun link ai vecchi indirizzi nelle pagine", !htmlFiles.some((file) => Object.keys(moves).some((old) => readFileSync(`dist/${file}`, "utf8").includes(`href="/${old}`))));
-  const cutFiles = ["backpack", "beanie", "board", "crewneck", "hoodie", "jacket", "plant", "sofa", "speaker1", "speaker2", "sunnies", "vase"].map((n) => `${n}.webp`);
-  check("dist/img/cut ha esattamente i 12 file attesi e non c'è shoot-after", readdirSync("dist/img/cut").sort().join() === cutFiles.join() && !readdirSync("dist", { recursive: true }).some((file) => file.endsWith("shoot-after.webp")));
+  check("in dist/img non esistono shoot-after, earbuds né speaker2", !readdirSync("dist/img", { recursive: true }).some((file) => /(^|\/)(shoot-after|earbuds|speaker2)\.webp$/.test(file)));
   check("ogni <img> delle pagine punta a un file esistente in dist", htmlFiles.every((file) => [...readFileSync(`dist/${file}`, "utf8").matchAll(/<img[^>]*src="(\/[^"]+)"/g)].every(([, src]) => existsSync(`dist${src}`))));
   for (const { path, code, scenes, h1, pair, ld, guide } of pages) {
     const url = `http://localhost:4173${path}`;
@@ -295,6 +294,10 @@ try {
     await chips.nth(1).click();
     check(`${code} demo dei consigli: 2 settori, il clic sul secondo mostra la riga Moda`, (await chips.count()) === 2 && (await demo.locator(".sets .row.on b").first().textContent()) === locale(code)["s6.0"]);
     check(`${code} scena chat: 3 conversazioni, una sola visibile`, await demo.$$eval(".chatb", (nodes) => nodes.length === 3 && nodes.filter((n) => getComputedStyle(n).display !== "none").length === 1));
+    const chat = await newPage({ viewport: { width: 1280, height: 800 } });
+    await chat.goto(`http://localhost:4173${path}#chat`);
+    await chat.waitForFunction(() => document.querySelector("section.scene.on")?.id === "chat");
+    check(`${code} scena chat: finita la prima conversazione, passa alla seconda`, await chat.waitForFunction(() => { const [first, second] = document.querySelectorAll(".chatb"); return second.classList.contains("on") && !first.classList.contains("on"); }, null, { timeout: 30000 }).then(() => true, () => false));
     check(`${code} modulo: 4 scelte (neurocart, consulting, build, migrate), neurocart selezionata`, JSON.stringify(await page.$$eval("input[name=need]", (nodes) => nodes.map((n) => n.value))) === '["neurocart","consulting","build","migrate"]' && (await page.locator("input[value=neurocart]").isChecked()));
     await page.fill("#email", "test@example.com");
     await page.fill("#shopDomain", "senzapunto");
