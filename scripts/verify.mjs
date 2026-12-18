@@ -50,16 +50,14 @@ const pages = [
   { path: "/en/pricing/", code: "en", scenes: 7, h1: /clear pricing/i, pair: "/prezzi/" },
   { path: "/chatbot-ecommerce/", code: "it", scenes: 9, h1: /chatbot ai per ecommerce/i, pair: "/en/ai-chatbot/" },
   { path: "/en/ai-chatbot/", code: "en", scenes: 9, h1: /ai chatbot for your ecommerce website/i, pair: "/chatbot-ecommerce/" },
-  { path: "/upsell-cross-sell/", code: "it", scenes: 7, h1: /upsell e cross-sell su shopify/i, pair: "/en/upsell-cross-sell/" },
-  { path: "/en/upsell-cross-sell/", code: "en", scenes: 7, h1: /upsell and cross-sell for shopify/i, pair: "/upsell-cross-sell/" },
-  { path: "/en/related-products/", code: "en", scenes: 7, h1: /shopify related products/i },
-  { path: "/foto-prodotto-ai/", code: "it", scenes: 7, h1: /descrizioni prodotto con ai per shopify/i, pair: "/en/ai-product-content/" },
-  { path: "/en/ai-product-content/", code: "en", scenes: 7, h1: /ai product images and descriptions for shopify/i, pair: "/foto-prodotto-ai/" },
-  { path: "/insights/", code: "it", scenes: 7, h1: /report del tuo negozio shopify/i, pair: "/en/ai-insights/" },
-  { path: "/en/ai-insights/", code: "en", scenes: 7, h1: /shopify store's report/i, pair: "/insights/" },
-  { path: "/come-aumentare-lo-scontrino-medio/", code: "it", scenes: 14, h1: /come aumentare lo scontrino medio su shopify/i, guide: true },
+  { path: "/upsell-cross-sell/", code: "it", scenes: 9, h1: /upsell e cross-sell per ecommerce/i, pair: "/en/upsell-cross-sell/" },
+  { path: "/en/upsell-cross-sell/", code: "en", scenes: 9, h1: /automatic upsell and cross-sell/i, pair: "/upsell-cross-sell/" },
+  { path: "/foto-prodotto-ai/", code: "it", scenes: 9, h1: /foto prodotto ai per ecommerce/i, pair: "/en/ai-product-content/" },
+  { path: "/en/ai-product-content/", code: "en", scenes: 9, h1: /ai product photos for ecommerce/i, pair: "/foto-prodotto-ai/" },
+  { path: "/insights/", code: "it", scenes: 9, h1: /il report del tuo negozio, scritto dall'ai/i, pair: "/en/ai-insights/" },
+  { path: "/en/ai-insights/", code: "en", scenes: 9, h1: /your store's report, written by ai/i, pair: "/insights/" },
+  { path: "/come-aumentare-lo-scontrino-medio/", code: "it", scenes: 14, h1: /come aumentare lo scontrino medio nel tuo negozio online/i, guide: true },
 ];
-const withoutPlatform = ["/chatbot-ecommerce/", "/en/ai-chatbot/"];
 const viewports = [[1440, 900], [1536, 730], [1366, 625], [1280, 800], [1024, 768], [412, 839], [390, 844], [390, 664], [360, 640]];
 const states = { aperto: "2026-10-20T12:00:00+02:00", chiuso: "2026-10-26T00:00:00+01:00" };
 
@@ -67,7 +65,7 @@ try {
   check("it.json ed en.json hanno le stesse chiavi (le pagine in una sola lingua escluse)", keys("it") === keys("en"));
   const sitemap = readFileSync("dist/sitemap.xml", "utf8");
   check("sitemap: tutte le pagine elencate, hreflang solo per le coppie", pages.every((p) => sitemap.includes(`<loc>${base}${p.path}</loc>`)) && (sitemap.match(/<loc>/g) ?? []).length === pages.length && (sitemap.match(/<xhtml:link/g) ?? []).length === 3 * pages.filter((p) => p.pair).length);
-  const moves = { "chatbot-shopify": "chatbot-ecommerce", "upsell-cross-sell-shopify": "upsell-cross-sell", "contenuti-ai-shopify": "foto-prodotto-ai", "insights-shopify": "insights", "come-aumentare-scontrino-medio-shopify": "come-aumentare-lo-scontrino-medio", "en/shopify-ai-chatbot": "en/ai-chatbot", "en/shopify-upsell-cross-sell": "en/upsell-cross-sell", "en/shopify-ai-product-content": "en/ai-product-content", "en/shopify-ai-insights": "en/ai-insights", "en/shopify-related-products": "en/related-products" };
+  const moves = { "chatbot-shopify": "chatbot-ecommerce", "upsell-cross-sell-shopify": "upsell-cross-sell", "contenuti-ai-shopify": "foto-prodotto-ai", "insights-shopify": "insights", "come-aumentare-scontrino-medio-shopify": "come-aumentare-lo-scontrino-medio", "en/shopify-ai-chatbot": "en/ai-chatbot", "en/shopify-upsell-cross-sell": "en/upsell-cross-sell", "en/shopify-ai-product-content": "en/ai-product-content", "en/shopify-ai-insights": "en/ai-insights", "en/shopify-related-products": "en/upsell-cross-sell" };
   const redirects = readFileSync("dist/_redirects", "utf8");
   const htmlFiles = readdirSync("dist", { recursive: true }).filter((file) => file.endsWith(".html"));
   check("_redirects: 301 per ogni vecchio indirizzo (con e senza barra)", Object.entries(moves).every(([old, now]) => [`/${old}`, `/${old}/`].every((from) => redirects.includes(`${from} /${now}/ 301\n`))));
@@ -88,15 +86,13 @@ try {
     check(`${path} canonical su se stessa, hreflang ${pair ? "reciproci" : "assenti"}`, (await page.getAttribute("link[rel=canonical]", "href")) === `${base}${path}` && (await page.locator("link[rel=alternate][hreflang]").count()) === (pair ? 3 : 0) && (!pair || (await page.getAttribute("header a[hreflang]", "href")) === pair));
     const types = await page.$$eval('script[type="application/ld+json"]', (nodes) => nodes.map((n) => JSON.parse(n.textContent)["@type"]));
     check(`${path} JSON-LD leggibile (${types.join(", ")})`, JSON.stringify(types) === JSON.stringify(["WebPage", ...(ld ?? (guide ? ["BreadcrumbList", "Article"] : ["BreadcrumbList", "FAQPage"]))]));
-    if (home || path.startsWith("/prezzi") || path.startsWith("/en/pricing") || withoutPlatform.includes(path)) {
-      const text = await page.evaluate(() => {
-        const root = document.documentElement.cloneNode(true);
-        root.querySelectorAll("#in-arrivo, footer p:has(a[href*='shopify.com']), script:not([type='application/ld+json']), style").forEach((n) => n.remove());
-        const attrs = ["alt", "title", "aria-label", "placeholder", "content"];
-        return [root.textContent, ...[...root.querySelectorAll(attrs.map((a) => `[${a}]`).join())].flatMap((n) => attrs.map((a) => n.getAttribute(a)))].join(" ");
-      });
-      check(`${path} "Shopify" solo nel blocco Piattaforme e nelle note legali (testi, attributi, meta, JSON-LD)`, !/shopify/i.test(text));
-    }
+    const text = await page.evaluate(() => {
+      const root = document.documentElement.cloneNode(true);
+      root.querySelectorAll("#in-arrivo, footer p:has(a[href*='shopify.com']), script:not([type='application/ld+json']), style").forEach((n) => n.remove());
+      const attrs = ["alt", "title", "aria-label", "placeholder", "content"];
+      return [root.textContent, ...[...root.querySelectorAll(attrs.map((a) => `[${a}]`).join())].flatMap((n) => attrs.map((a) => n.getAttribute(a)))].join(" ");
+    });
+    check(`${path} "Shopify" solo nel blocco Piattaforme e nelle note legali (testi, attributi, meta, JSON-LD)`, !/shopify/i.test(text));
     if (!guide) {
       const visible = await page.$$eval("details", (nodes) => nodes.map((d) => [d.querySelector("summary").textContent.trim(), d.querySelector("p").textContent.trim()]));
       const faq = await page.$$eval('script[type="application/ld+json"]', (nodes) => JSON.parse(nodes.at(-1).textContent).mainEntity.map((q) => [q.name, q.acceptedAnswer.text]));

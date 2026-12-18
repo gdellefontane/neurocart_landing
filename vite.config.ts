@@ -23,7 +23,6 @@ const pages: Record<string, Page> = {
   "en/upsell-cross-sell": { template: "src/seo.html", lang: "en", id: "upsell", pair: "upsell-cross-sell" },
   "en/ai-product-content": { template: "src/seo.html", lang: "en", id: "content", pair: "foto-prodotto-ai" },
   "en/ai-insights": { template: "src/seo.html", lang: "en", id: "insights", pair: "insights" },
-  "en/related-products": { template: "src/seo.html", lang: "en", id: "related" },
 };
 
 const ids = Object.fromEntries(["it", "en"].map((lang) => [lang, new Set(Object.keys(locales[lang]).filter((key) => key.startsWith("seo.")).map((key) => key.split(".")[1]))]));
@@ -47,7 +46,7 @@ const render = (html: string, dir: string): string => {
     if (partial) {
       const name = key.replace("$id", id).replace("$lang", lang);
       const file = `src/partials/${name}.html`;
-      const optional = (name.startsWith("pair-") && pair === undefined) || (/^(legal|more)-/.test(name) && !existsSync(file));
+      const optional = (name.startsWith("pair-") && pair === undefined) || (/^legal-/.test(name) && !existsSync(file));
       return optional ? "" : render(readFileSync(file, "utf8"), dir);
     }
     const full = key.startsWith("p.") ? `seo.${id}.${key.slice(2)}` : key;
