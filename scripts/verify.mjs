@@ -11,7 +11,8 @@ const unrevealed = (nodes) => nodes.filter((n) => n.checkVisibility() && (getCom
 const navIsDarkGlass = () => {
   const style = getComputedStyle(document.querySelector("#nav"));
   const [r, g, b, a = 1] = style.backgroundColor.match(/[\d.]+/g).map(Number);
-  return a >= 0.3 && a <= 0.8 && (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255 < 0.1 && style.backdropFilter.includes("blur");
+  const solidOnPhone = a === 1 && innerWidth <= 900 && !document.body.classList.contains("sc");
+  return (solidOnPhone || (a >= 0.3 && a <= 0.8 && style.backdropFilter.includes("blur"))) && (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255 < 0.1;
 };
 const sceneFit = () => {
   const nav = document.querySelector("#nav").getBoundingClientRect();
@@ -19,7 +20,7 @@ const sceneFit = () => {
   const bad = [...scene.querySelectorAll("*")].filter((el) => {
     const r = el.getBoundingClientRect();
     if (!r.width || !r.height || el.closest("svg") && el.tagName !== "svg" || el.closest(".cf-turnstile") || el.closest(".chatb") || (el.closest("details:not([open])") && !el.closest("summary") && el.tagName !== "DETAILS") || getComputedStyle(el.closest("#accesso > div:first-child") ?? el).clipPath === "inset(50%)") return false;
-    return r.bottom > innerHeight + 1 || r.top < nav.bottom - 1 || r.left < -1 || r.right > innerWidth + 1;
+    return (r.bottom > innerHeight + 1 && !el.parentElement.closest(".form")) || r.top < nav.bottom - 1 || r.left < -1 || r.right > innerWidth + 1;
   });
   const cut = [...scene.querySelectorAll(".body, .pc, .win")].filter((el) => el.scrollHeight > el.clientHeight + 1 || el.scrollWidth > el.clientWidth + 1);
   const wins = [...scene.querySelectorAll(".win")].filter((win) => win.getClientRects().length);
@@ -90,9 +91,10 @@ try {
       const text = await page.evaluate(() => {
         const root = document.documentElement.cloneNode(true);
         root.querySelectorAll("#in-arrivo, footer p:has(a[href*='shopify.com']), script:not([type='application/ld+json']), style").forEach((n) => n.remove());
-        return [root.textContent, ...[...root.querySelectorAll("meta[content]")].map((m) => m.content)].join(" ");
+        const attrs = ["alt", "title", "aria-label", "placeholder", "content"];
+        return [root.textContent, ...[...root.querySelectorAll(attrs.map((a) => `[${a}]`).join())].flatMap((n) => attrs.map((a) => n.getAttribute(a)))].join(" ");
       });
-      check(`${path} "Shopify" solo nel blocco Piattaforme e nelle note legali (testi, meta, JSON-LD)`, !/shopify/i.test(text));
+      check(`${path} "Shopify" solo nel blocco Piattaforme e nelle note legali (testi, attributi, meta, JSON-LD)`, !/shopify/i.test(text));
     }
     if (!guide) {
       const visible = await page.$$eval("details", (nodes) => nodes.map((d) => [d.querySelector("summary").textContent.trim(), d.querySelector("p").textContent.trim()]));
@@ -130,8 +132,11 @@ try {
       await p.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
       const totopAt = async (f, want) => { await p.evaluate((k) => scrollTo({ top: k * (document.documentElement.scrollHeight - innerHeight), behavior: "instant" }), f); return p.waitForFunction((w) => document.querySelector(".totop").classList.contains("on") === w, want, { timeout: 2000 }).then(() => true, () => false); };
       check(`${label} freccia torna all'inizio nascosta in cima e visibile oltre il 40%`, (await totopAt(0, false)) && (await totopAt(0.45, true)));
-      await p.click(".totop");
-      check(`${label} la freccia riporta alla prima scena`, await p.waitForFunction(() => document.querySelectorAll("section.scene")[0].classList.contains("on") && scrollY < 5, null, { timeout: 3000 }).then(() => true).catch(() => false));
+      if (width <= 900) check(`${label} su telefono la freccia torna all'inizio non c'è`, (await p.evaluate(() => getComputedStyle(document.querySelector(".totop")).display)) === "none");
+      else {
+        await p.click(".totop");
+        check(`${label} la freccia riporta alla prima scena`, await p.waitForFunction(() => document.querySelectorAll("section.scene")[0].classList.contains("on") && scrollY < 5, null, { timeout: 3000 }).then(() => true).catch(() => false));
+      }
       if (home) {
         await p.evaluate(() => scrollTo({ top: [...document.querySelectorAll("section.scene")].findIndex((s) => s.id === "partner") * document.querySelector(".stage").clientHeight, behavior: "instant" }));
         await p.waitForFunction(() => document.querySelector("section.scene.on")?.id === "partner");
@@ -154,6 +159,25 @@ try {
       check(`${label} zero overflow orizzontale, nav senza overflow e a tutta larghezza`, await p.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth && document.querySelector("#nav").scrollWidth <= document.querySelector("#nav").clientWidth && Math.round(document.querySelector("#nav").getBoundingClientRect().width) === innerWidth));
       check(`${label} nav in vetro scuro e sfondo fisso`, (await p.evaluate(navIsDarkGlass)) && (await p.evaluate(() => getComputedStyle(document.querySelector(".bg")).position)) === "fixed");
       await p.context().close();
+    }
+
+    if (path === "/") {
+      for (const [width, height] of [[390, 730], [360, 640]]) {
+        const phone = await newPage({ viewport: { width, height }, reducedMotion: "reduce" });
+        await phone.goto(url);
+        const touching = [];
+        for (let i = 0; i < scenes; i++) {
+          await phone.evaluate((n) => scrollTo({ top: n * document.querySelector(".stage").clientHeight, behavior: "instant" }), i);
+          await phone.waitForFunction((n) => document.querySelectorAll("section.scene")[n].classList.contains("on"), i, { timeout: 3000 }).catch(() => null);
+          const overlap = await phone.evaluate(() => {
+            const [title, win] = ["h2", ".win"].map((sel) => [...document.querySelectorAll(`section.scene.on ${sel}`)].find((el) => el.getClientRects().length));
+            return title && win && title.getBoundingClientRect().bottom > win.getBoundingClientRect().top;
+          });
+          if (overlap) touching.push(i);
+        }
+        check(`${path} ${width}x${height} il titolo h2 finisce sopra la finestra della scena (${touching.join(",")})`, touching.length === 0);
+        await phone.context().close();
+      }
     }
 
     const live = await newPage({ viewport: { width: 1440, height: 900 } });

@@ -37,6 +37,18 @@ export const stage = () => {
   scroller.insertAdjacentHTML("beforeend", scenes.map((_, n) => `<i class="snap" style="top:${n * 100}svh"></i>`).join(""));
   links.insertAdjacentHTML("beforeend", scenes.filter((scene) => scene.dataset.nav).map((scene) => `<a href="#${scene.id}" style="--c:${scene.style.getPropertyValue("--c")}">${scene.dataset.nav}</a>`).join(""));
 
+  const fade = () => {
+    links.classList.toggle("fade-l", links.scrollLeft > 1);
+    links.classList.toggle("fade-r", links.scrollLeft < links.scrollWidth - links.clientWidth - 1);
+  };
+  links.addEventListener("scroll", fade, { passive: true });
+  const watch = new ResizeObserver(fade);
+  [links, ...links.children].forEach((el) => watch.observe(el));
+  const centerX = (el: Element) => {
+    const { left, width } = el.getBoundingClientRect();
+    return left + width / 2;
+  };
+
   let current = -1;
   let timers: ReturnType<typeof setTimeout>[] = [];
   let auto: ReturnType<typeof setTimeout>;
@@ -102,7 +114,7 @@ export const stage = () => {
     history.replaceState(null, "", n ? `#${scenes[n].id}` : location.pathname + location.search);
     const active = [...links.children].find((a) => (a as HTMLAnchorElement).hash === `#${scenes[n].id}`);
     [...links.children].forEach((a) => a.toggleAttribute("aria-current", a === active));
-    active && links.scrollTo({ left: (active as HTMLElement).offsetLeft - 24, behavior: REDUCED ? "auto" : "smooth" });
+    active && links.scrollBy({ left: centerX(active) - centerX(links), behavior: REDUCED ? "auto" : "smooth" });
     play(scenes[n]);
   };
   const sync = () => {
