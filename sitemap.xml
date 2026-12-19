@@ -2,80 +2,90 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://www.neurocart.it/</loc>
+    <lastmod>2026-12-19</lastmod>
     <xhtml:link rel="alternate" hreflang="it" href="https://www.neurocart.it/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.neurocart.it/en/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.neurocart.it/" />
   </url>
   <url>
     <loc>https://www.neurocart.it/en/</loc>
+    <lastmod>2026-12-19</lastmod>
     <xhtml:link rel="alternate" hreflang="it" href="https://www.neurocart.it/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.neurocart.it/en/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.neurocart.it/" />
   </url>
   <url>
     <loc>https://www.neurocart.it/prezzi/</loc>
+    <lastmod>2026-12-19</lastmod>
     <xhtml:link rel="alternate" hreflang="it" href="https://www.neurocart.it/prezzi/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.neurocart.it/en/pricing/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.neurocart.it/prezzi/" />
   </url>
   <url>
-    <loc>https://www.neurocart.it/chatbot-shopify/</loc>
-    <xhtml:link rel="alternate" hreflang="it" href="https://www.neurocart.it/chatbot-shopify/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.neurocart.it/en/shopify-ai-chatbot/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.neurocart.it/chatbot-shopify/" />
+    <loc>https://www.neurocart.it/chatbot-ecommerce/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.neurocart.it/chatbot-ecommerce/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.neurocart.it/en/ai-chatbot/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.neurocart.it/chatbot-ecommerce/" />
   </url>
   <url>
-    <loc>https://www.neurocart.it/upsell-cross-sell-shopify/</loc>
-    <xhtml:link rel="alternate" hreflang="it" href="https://www.neurocart.it/upsell-cross-sell-shopify/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.neurocart.it/en/shopify-upsell-cross-sell/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.neurocart.it/upsell-cross-sell-shopify/" />
+    <loc>https://www.neurocart.it/upsell-cross-sell/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.neurocart.it/upsell-cross-sell/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.neurocart.it/en/upsell-cross-sell/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.neurocart.it/upsell-cross-sell/" />
   </url>
   <url>
-    <loc>https://www.neurocart.it/contenuti-ai-shopify/</loc>
-    <xhtml:link rel="alternate" hreflang="it" href="https://www.neurocart.it/contenuti-ai-shopify/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.neurocart.it/en/shopify-ai-product-content/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.neurocart.it/contenuti-ai-shopify/" />
+    <loc>https://www.neurocart.it/foto-prodotto-ai/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.neurocart.it/foto-prodotto-ai/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.neurocart.it/en/ai-product-content/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.neurocart.it/foto-prodotto-ai/" />
   </url>
   <url>
-    <loc>https://www.neurocart.it/insights-shopify/</loc>
-    <xhtml:link rel="alternate" hreflang="it" href="https://www.neurocart.it/insights-shopify/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.neurocart.it/en/shopify-ai-insights/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.neurocart.it/insights-shopify/" />
+    <loc>https://www.neurocart.it/insights/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.neurocart.it/insights/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.neurocart.it/en/ai-insights/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.neurocart.it/insights/" />
   </url>
   <url>
-    <loc>https://www.neurocart.it/come-aumentare-scontrino-medio-shopify/</loc>
+    <loc>https://www.neurocart.it/come-aumentare-lo-scontrino-medio/</loc>
+    <lastmod>2026-12-19</lastmod>
   </url>
   <url>
     <loc>https://www.neurocart.it/en/pricing/</loc>
+    <lastmod>2026-12-19</lastmod>
     <xhtml:link rel="alternate" hreflang="it" href="https://www.neurocart.it/prezzi/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.neurocart.it/en/pricing/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.neurocart.it/prezzi/" />
   </url>
   <url>
-    <loc>https://www.neurocart.it/en/shopify-ai-chatbot/</loc>
-    <xhtml:link rel="alternate" hreflang="it" href="https://www.neurocart.it/chatbot-shopify/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.neurocart.it/en/shopify-ai-chatbot/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.neurocart.it/chatbot-shopify/" />
+    <loc>https://www.neurocart.it/en/ai-chatbot/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.neurocart.it/chatbot-ecommerce/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.neurocart.it/en/ai-chatbot/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.neurocart.it/chatbot-ecommerce/" />
   </url>
   <url>
-    <loc>https://www.neurocart.it/en/shopify-upsell-cross-sell/</loc>
-    <xhtml:link rel="alternate" hreflang="it" href="https://www.neurocart.it/upsell-cross-sell-shopify/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.neurocart.it/en/shopify-upsell-cross-sell/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.neurocart.it/upsell-cross-sell-shopify/" />
+    <loc>https://www.neurocart.it/en/upsell-cross-sell/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.neurocart.it/upsell-cross-sell/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.neurocart.it/en/upsell-cross-sell/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.neurocart.it/upsell-cross-sell/" />
   </url>
   <url>
-    <loc>https://www.neurocart.it/en/shopify-ai-product-content/</loc>
-    <xhtml:link rel="alternate" hreflang="it" href="https://www.neurocart.it/contenuti-ai-shopify/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.neurocart.it/en/shopify-ai-product-content/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.neurocart.it/contenuti-ai-shopify/" />
+    <loc>https://www.neurocart.it/en/ai-product-content/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.neurocart.it/foto-prodotto-ai/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.neurocart.it/en/ai-product-content/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.neurocart.it/foto-prodotto-ai/" />
   </url>
   <url>
-    <loc>https://www.neurocart.it/en/shopify-ai-insights/</loc>
-    <xhtml:link rel="alternate" hreflang="it" href="https://www.neurocart.it/insights-shopify/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.neurocart.it/en/shopify-ai-insights/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.neurocart.it/insights-shopify/" />
-  </url>
-  <url>
-    <loc>https://www.neurocart.it/en/shopify-related-products/</loc>
+    <loc>https://www.neurocart.it/en/ai-insights/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.neurocart.it/insights/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.neurocart.it/en/ai-insights/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.neurocart.it/insights/" />
   </url>
 </urlset>
