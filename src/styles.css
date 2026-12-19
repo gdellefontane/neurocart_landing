@@ -553,6 +553,24 @@ svg.sp { flex: 1; min-height: 0; width: 100%; }
   .rates.tight li { padding-block: 7px; }
   .rates.tight b { font-size: 14px; }
   .rates.tight em { font-size: 19px; }
+  /* Tablet in verticale: titolo, i quattro passaggi su due colonne, finestra demo con tetto, pulsanti */
+  @media (min-width: 600px) and (min-height: 800px) {
+    :is(.svc:not(.txt), .split):has(> .win) { gap: 18px; }
+    :is(.svc:not(.txt), .split):has(> .win) :is(h1, h2) { font-size: 2.5rem; }
+    :is(.svc:not(.txt), .split):has(> .win) .lead { display: block; margin-top: -4px; max-width: 60ch; }
+    :is(.svc:not(.txt), .split):has(> .win) .how { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; margin-top: 0; }
+    :is(.svc:not(.txt), .split):has(> .win) .how li { align-content: start; padding: 10px 0 12px; }
+    .s1 .ey { display: block; }
+    .s1 > .split:not(:has(> .win)) { gap: 34px; }
+    .s1 > .split:not(:has(> .win)) h1 { font-size: 3.4rem; }
+    .s1 > .split:not(:has(> .win)) .lead { margin-top: 16px; font-size: 1.1rem; max-width: 44ch; }
+    .famlist { gap: 14px; }
+    .famlist a { gap: 8px; padding: 20px; }
+    .famlist b { font-size: 24px; }
+    .famlist span { display: block; font-size: 14px; line-height: 1.45; color: var(--muted); }
+    .win:not(.fit, :has(.ba)) { flex: 1 1 0; max-height: 500px; }
+    .win:not(.fit, :has(.ba)) .body { flex: 1; height: auto; }
+  }
 }
 .chatb { mask-image: linear-gradient(to bottom, transparent, #000 36px); }
 @media (max-width: 900px) and (max-height: 780px) {
