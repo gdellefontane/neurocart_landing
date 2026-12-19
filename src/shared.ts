@@ -75,6 +75,7 @@ export const stage = () => {
     const rows = [...scene.querySelectorAll(".sets .row")];
     const items = [...chips.children];
     const step = +chips.dataset.cycle! || 2600;
+    chips.style.setProperty("--step", `${step}ms`);
     let k = 0;
     const pick = (j: number) => {
       k = j;
@@ -93,12 +94,15 @@ export const stage = () => {
       const j = items.findIndex((item) => item.contains(e.target as Node));
       if (j < 0) return;
       clearTimeout(auto);
+      chips.classList.add("fermo");
       pick(j);
     };
     chips.onclick = chips.onpointerover = choose;
     chips.querySelectorAll<HTMLElement>("button").forEach((button) => (button.onfocus = choose));
     chips.onpointerleave = (e) => {
-      if (e.pointerType === "mouse" && !REDUCED) auto = setTimeout(tick, step);
+      if (e.pointerType !== "mouse" || REDUCED) return;
+      chips.classList.remove("fermo");
+      auto = setTimeout(tick, step);
     };
     if (!REDUCED) auto = setTimeout(tick, step);
   };
