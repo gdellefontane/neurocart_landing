@@ -443,8 +443,8 @@ svg.sp { flex: 1; min-height: 0; width: 100%; }
   .links.fade-l { --fade-l: transparent; }
   .links.fade-r { --fade-r: transparent; }
   .links a { padding: 7px var(--r, var(--pad)) 9px var(--l, var(--pad)); font-size: 13.5px; }
-  .links a:first-child { --l: 0px; }
-  .links a:last-child { --r: 0px; }
+  .links a:first-child { --l: 0px; margin-left: auto; }
+  .links a:last-child { --r: 0px; margin-right: auto; }
   .links a::after { inset-inline: var(--l, var(--pad)) var(--r, var(--pad)); }
   @media (max-width: 380px) { .links { --pad: 6px; gap: 0; } }
   :is(.nav, .nav.mini) .b { min-height: 34px; padding: 0 14px; font-size: 13.5px; }
