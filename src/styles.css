@@ -431,6 +431,16 @@ svg.sp { flex: 1; min-height: 0; width: 100%; }
   .mini3 .pc { width: 64px; }
   .mini3 .im { height: 48px; }
 }
+/* Computer stretto e iPad in orizzontale: otto voci di menu su una riga (oltre 1360 px entrano a misura piena) */
+@media (min-width: 901px) and (max-width: 1360px) {
+  .nav { gap: 8px; padding-inline: 20px; }
+  .links { gap: 0; }
+  .links a { padding: 8px 7px; font-size: 14px; } .links a::after { left: 7px; right: 7px; }
+}
+@media (min-width: 901px) and (max-width: 1000px) {
+  :is(.nav, .nav.mini) .logo { gap: 0; font-size: 0; }
+  .links a { padding-inline: 6px; font-size: 13.5px; } .links a::after { left: 6px; right: 6px; }
+}
 @media (max-width: 900px) {
   :root { --ob: 28px; --hd: 70px; --gx: 18px; --gy: 28px; }
   :root:not(:has(.offerbar)) { --ob: 0px; --hd: 56px; }
